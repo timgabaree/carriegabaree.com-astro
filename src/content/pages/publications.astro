@@ -1,17 +1,27 @@
 ---
 import PageHeader from '../../components/PageHeader.astro';
 import ContentCard from '../../components/ContentCard.astro';
+import articles from '../../data/articles.json';
 ---
 <div class="publications-page">
   <article class="page-panel">
     <PageHeader class="page-header">
       <p class="eyebrow">Research and Scholarship</p>
       <h1>Publications</h1>
-      <p class="page-intro"> Selected publications and contributions concerning United States
-        Army material culture, military equipment, and the experience of
-        American soldiers during World War I. </p>
+      <p class="page-intro">Selected articles, publications, and contributions on Arlington National Cemetery,
+        military remembrance, United States Army material culture, and the experience of American soldiers.</p>
     </PageHeader>
     <div class="content-list">
+      {articles.map(article=><ContentCard class="content-card" id={article.slug}>
+        <p class="publication-meta">Arlington National Cemetery · <time datetime={article.datePublished}>{new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(article.datePublished+'T12:00:00Z'))}</time></p>
+        <h2><a class="article-title-link" href={'/publications/'+article.slug}>{article.title}</a></h2>
+        <p>By Carrie Gabaree{article.editorialNote?' · Edited by ANC staff':''}</p>
+        <p>{article.description}</p>
+        <div class="publication-media-actions">
+          <a class="button button-secondary" href={'/publications/'+article.slug}>Read article</a>
+          <a class="button button-secondary" href={article.sourceUrl} target="_blank" rel="noopener noreferrer">View original at ANC<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </ContentCard>)}
   <ContentCard class="content-card" id="great-war">
 
   <p class="publication-meta">
@@ -162,3 +172,7 @@ import ContentCard from '../../components/ContentCard.astro';
     </div>
   </article>
 </div>
+<style>
+.article-title-link{color:var(--color-text);text-decoration:none}
+.article-title-link:hover{color:var(--color-primary)}
+</style>

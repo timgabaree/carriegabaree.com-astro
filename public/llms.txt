@@ -7,13 +7,15 @@ This site includes Carrie's professional portfolio and a public-history archive 
 ## Professional overview
 
 - [Home](https://carriegabaree.com/): Professional background in museum curation, public history, collections, exhibitions, interpretation, and public engagement.
-- [Publications](https://carriegabaree.com/publications): Selected work on U.S. Army artifacts, military material culture, World War I body armor, and American helmet development.
+- [Publications](https://carriegabaree.com/publications): Selected articles on Arlington National Cemetery and military remembrance, plus work on U.S. Army artifacts, World War I body armor, and American helmet development.
 - [Oral histories](https://carriegabaree.com/oral-histories): Interviews, recordings, transcripts, documentation, preservation, and interpretation.
 - [Archive search](https://carriegabaree.com/search): Search across approved public archive records and full-text transcripts.
 - [Contact Carrie Gabaree](https://carriegabaree.com/contact): Inquiries about museum collections, historical research, consulting, speaking, and professional collaboration.
 
 ## Publications and citation guides
 
+- [Beyond the Tomb: Those Who Brought the Unknown Soldier Home](https://carriegabaree.com/publications/beyond-the-tomb): Full article by Carrie Gabaree, originally published by Arlington National Cemetery on November 24, 2026, with photographs and a link to the original.
+- [The 160-Year Journey of an Unknown Civil War Soldier](https://carriegabaree.com/publications/unknown-civil-war-soldier): Full article written by Carrie Gabaree with ANC staff editing, originally published November 5, 2026 under the Army National Military Cemeteries Public Affairs Office byline. Preserve this attribution distinction when citing.
 - [The Great War: U.S. Army Artifacts](https://carriegabaree.com/portfolio/citations/cmhpub70-128): Publication details and citation guidance for the U.S. Army Center of Military History volume with contributions by Carrie M. Gabaree.
 - [Protecting the Doughboys](https://carriegabaree.com/portfolio/citations/ah106wpp30-31): Article and citation guidance on the development of American body armor during World War I.
 - [A New Helmet for a New Army](https://carriegabaree.com/portfolio/citations/ah104wpp30-31): Article and citation guidance on American protective helmet development during World War I.

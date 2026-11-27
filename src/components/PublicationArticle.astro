@@ -1,0 +1,50 @@
+---
+import articles from '../data/articles.json';
+import ArticlePhotos from './ArticlePhotos.astro';
+interface Props {slug:string;}
+const article=articles.find(a=>a.slug===Astro.props.slug);
+if(!article)throw new Error('Unknown publication article.');
+const date=new Intl.DateTimeFormat('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(article.datePublished+'T12:00:00Z'));
+---
+<article class="page-panel publication-article">
+  <nav class="article-navigation" aria-label="Article navigation"><a class="button button-secondary" href="/publications">Back to Publications</a></nav>
+  <header class="page-header">
+    <p class="eyebrow">Arlington National Cemetery · Article</p>
+    <h1>{article.title}</h1>
+    <p class="article-byline">By <a href="/" rel="author">{article.author}</a></p>
+    <p class="article-date">Originally published <time datetime={article.datePublished}>{date}</time></p>
+  </header>
+  <aside class="article-source" aria-label="Publication and attribution">
+    {article.editorialNote&&<p>{article.editorialNote}</p>}
+    <p>Originally published by Arlington National Cemetery. <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer">Read the original article<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+  </aside>
+  <div class="article-body">
+    <ArticlePhotos images={article.images.filter(image=>image.afterParagraph===0)} />
+    {article.paragraphs.map((paragraph,index)=><>
+      <p>{paragraph}</p>
+      <ArticlePhotos images={article.images.filter(image=>image.afterParagraph===index+1&&!image.afterResources)} />
+    </>)}
+    {article.resources.length>0&&<ul>{article.resources.map(resource=><li>{resource.label} <a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.text}<span class="visually-hidden"> (opens in a new tab)</span></a></li>)}</ul>}
+    <ArticlePhotos images={article.images.filter(image=>image.afterResources)} />
+  </div>
+  <footer class="article-end">
+    <p>Text and photographs reproduced from the original ANC article. Paragraph formatting has been adapted for this site; article wording is unchanged. This independent portfolio page does not imply endorsement by Arlington National Cemetery or the U.S. Army.</p>
+    <a class="button button-secondary" href="/publications">Back to Publications</a>
+  </footer>
+</article>
+<style>
+.publication-article{max-width:900px;margin-inline:auto}
+.publication-article :global(a:not(.button)){color:var(--color-primary);text-decoration:none}
+.publication-article :global(a:not(.button):hover){color:var(--color-text)}
+.publication-article h1{font-size:clamp(1.9rem,4vw,2.65rem);line-height:1.2;color:var(--color-text)}
+.article-navigation{margin-bottom:1.5rem}
+.article-byline{font-weight:700;margin:.75rem 0 .3rem}
+.article-date{margin:0;color:var(--color-text-muted)}
+.article-source{border-left:3px solid var(--color-primary);padding:.8rem 1rem;margin:1.5rem 0 2rem;background:rgba(255,255,255,.035);font-size:.95rem}
+.article-source p{margin:.3rem 0}
+.article-body{font-size:1.05rem;line-height:1.8}
+.article-body>p{margin:0 0 1.25rem}
+.article-body li{margin:.5rem 0}
+.article-end{border-top:1px solid rgba(255,255,255,.14);padding-top:1.4rem;margin-top:2rem}
+.article-end p{font-size:.85rem;color:var(--color-text-muted);margin-bottom:1.2rem}
+</style>

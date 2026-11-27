@@ -3,10 +3,19 @@ import assert from 'node:assert/strict';
 import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {readAdvanced,advancedParams,hasPhrase,searchAdvanced} from '../public/js/advanced-search.js';
+import {readAdvanced,advancedParams,hasPhrase,searchAdvanced,validSearchResultUrl} from '../public/js/advanced-search.js';
 import {buildAdvancedSearch} from '../scripts/advanced-search-data.mjs';
 const record=(id,texts,kind='Publication')=>({id,url:'/search/'+id,title:id,kind,summary:'',subjects:[],segments:texts.map(content=>({locator:'Page',content}))});
 const query=patch=>({all:'',any:'',phrase:'',exclude:'',type:'',scope:'passage',...patch});
+test('result links allow public articles without permitting external or arbitrary nested URLs',()=>{
+ const origin='https://carriegabaree.com';
+ const valid=(path,isPage=true)=>validSearchResultUrl(new URL(path,origin),origin,isPage);
+ assert.equal(valid('/publications/beyond-the-tomb'),true);
+ assert.equal(valid('/publications/beyond-the-tomb',false),false);
+ assert.equal(valid('/search/AOBJ-0001',false),true);
+ assert.equal(valid('/publications'),true);
+ for(const path of ['https://example.com/publications/beyond-the-tomb','javascript:alert(1)','/private/article','/publications/a/b'])assert.equal(valid(path),false);
+});
 const ids=(records,q)=>searchAdvanced(records,query(q)).map(r=>r.id);
 test('AND stays in one passage by default; document scope allows separate passages',()=>{
  const records=[record('split',['Bombs fell.','Armor was useful.']),record('together',['Bombing damaged armor.'])];

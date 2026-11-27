@@ -24,6 +24,12 @@ The toolchain uses Node.js (version pinned in `.nvmrc`), npm, TypeScript, and Wr
 
 Add a content component under `src/content/pages/` and its entry in `src/data/pages.json`. Update navigation in `src/data/site.json` as needed. Reuse the archive components and preserve source transcripts and citations when changing presentation.
 
+## Publication articles
+
+Full-text articles live in `src/data/articles.json`, with shared rendering in `PublicationArticle.astro` and responsive photographs in `ArticlePhotos.astro`. Preserve original wording, source links, dates, photo credits, and any distinction between the author's credit and the source publication's byline. Photographs fill the content width with automatic height to preserve their proportions.
+
+Register each article in `src/data/pages.json` and its images in `src/data/media.json`; add its link to `public/llms.txt`. The Publications listing is generated from article data. The `publicArticle` flag includes registered article pages in advanced search's entire-site scope; it does not create or approve a database archive record. Production builds verify article text, images, links, indexing metadata, and search inclusion. To compare the republications against their current ANC sources, run `node scripts/verify-articles.mjs --production --source` after building.
+
 ## Local development
 
 Install the Node version in `.nvmrc`, then run:

@@ -4,6 +4,7 @@ import {gunzipSync} from 'node:zlib';
 import {parse} from 'node-html-parser';
 import {readArchive} from './archive-data.mjs';
 import {sourceLink} from '../public/js/archive-matches.js';
+import pages from '../src/data/pages.json' with {type:'json'};
 
 const production=process.argv.includes('--production');
 if(production)delete process.env.ARCHIVE_PREVIEW;else process.env.ARCHIVE_PREVIEW='1';
@@ -23,7 +24,8 @@ const advanced=JSON.parse(await readFile(new URL('archive-index/advanced-search.
 assert.equal(advanced.version,1);
 assert.deepEqual(advanced.records.filter(r=>r.kind!=='Website page'),records.map(r=>({id:r.id,identifier:r.identifier||r.id,url:'/search/'+r.id,title:r.title,kind:r.kind,summary:r.summary,subjects:r.subjects,segments:r.segments})),'Advanced search must use exactly the approved reading text');
 for(const page of advanced.records.filter(r=>r.kind==='Website page')){
- assert.match(page.url,/^\/[a-z0-9-]*$/);assert.ok(page.segments.length===1);
+ const registeredArticle=pages.some(p=>p.publicArticle===true&&!p.noindex&&'/'+p.slug===page.url&&/^publications\/[a-z0-9-]+$/.test(p.slug));
+ assert.ok(/^\/[a-z0-9-]*$/.test(page.url)||registeredArticle,'Only public content pages and registered articles are searchable');assert.ok(page.segments.length===1);
  assert.ok(!['/thank-you','/search','/sitemap'].includes(page.url));
 }
 for(const r of records){

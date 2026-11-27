@@ -1,5 +1,5 @@
 import {searchTerms,highlightText} from './archive-matches.js';
-import {readAdvanced,advancedParams,compileAdvanced,searchAdvanced} from './advanced-search.js';
+import {readAdvanced,advancedParams,compileAdvanced,searchAdvanced,validSearchResultUrl} from './advanced-search.js';
 import {matchRanges,excerptAround} from './archive-matches.js';
 const form=document.getElementById('archive-search-form');
 if(form){
@@ -16,7 +16,7 @@ if(form){
   for(const data of batch){
    const card=el('article','');card.className='archive-result';
    const title=el('h2',''),link=el('a',data.meta.title);const url=new URL(data.url,location.origin);
-   if(url.origin!==location.origin||!(/^\/search\/[a-zA-Z0-9_-]+$/.test(url.pathname)||data.advanced&&data.meta.kind==='Website page'&&/^\/[a-z0-9-]*$/.test(url.pathname)))throw Error('Invalid result link');
+   if(!validSearchResultUrl(url,location.origin,data.advanced&&data.meta.kind==='Website page'))throw Error('Invalid result link');
    if(data.advanced){
     const isPage=data.meta.kind==='Website page',params=advancedParams(activeAdvanced),terms=compileAdvanced(activeAdvanced).terms;
     link.href=url.pathname+(isPage?'':'?'+params+'#search-matches');title.append(link);

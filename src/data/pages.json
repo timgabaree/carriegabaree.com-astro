@@ -1,5 +1,167 @@
 [
   {
+    "slug": "publications/beyond-the-tomb",
+    "title": "Beyond the Tomb: Those Who Brought the Unknown Soldier Home | Carrie Gabaree",
+    "description": "Carrie Gabaree follows an Arlington National Cemetery tour exploring the people who brought the World War I Unknown Soldier home.",
+    "mainClass": "site",
+    "ogType": "article",
+    "noindex": false,
+    "publicArticle": true,
+    "component": "publications__beyond-the-tomb",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://carriegabaree.com/publications/beyond-the-tomb#article",
+        "url": "https://carriegabaree.com/publications/beyond-the-tomb",
+        "headline": "Beyond the Tomb: Those Who Brought the Unknown Soldier Home",
+        "description": "Carrie Gabaree follows an Arlington National Cemetery tour exploring the people who brought the World War I Unknown Soldier home.",
+        "inLanguage": "en-US",
+        "author": {
+          "@type": "Person",
+          "name": "Carrie Gabaree",
+          "url": "https://carriegabaree.com/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Carrie Gabaree",
+          "url": "https://carriegabaree.com/"
+        },
+        "datePublished": "2026-11-24",
+        "dateModified": "2026-11-26",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://carriegabaree.com/publications/beyond-the-tomb"
+        },
+        "image": [
+          "https://carriegabaree.com/media/articles/beyond-the-tomb-1.webp",
+          "https://carriegabaree.com/media/articles/beyond-the-tomb-2.webp",
+          "https://carriegabaree.com/media/articles/beyond-the-tomb-3.webp",
+          "https://carriegabaree.com/media/articles/beyond-the-tomb-4.webp"
+        ],
+        "isBasedOn": {
+          "@type": "Article",
+          "url": "https://www.arlingtoncemetery.mil/Blog/Post/15296/Beyond-the-Tomb-Those-Who-Brought-the-Unknown-Soldier-Home",
+          "headline": "Beyond the Tomb: Those Who Brought the Unknown Soldier Home",
+          "author": {
+            "@type": "Person",
+            "name": "Carrie Gabaree"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Arlington National Cemetery"
+          }
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://carriegabaree.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Publications",
+            "item": "https://carriegabaree.com/publications"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Beyond the Tomb: Those Who Brought the Unknown Soldier Home",
+            "item": "https://carriegabaree.com/publications/beyond-the-tomb"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "publications/unknown-civil-war-soldier",
+    "title": "The 160-Year Journey of an Unknown Civil War Soldier | Carrie Gabaree",
+    "description": "Carrie Gabaree recounts the burial of an unidentified Civil War soldier at Arlington National Cemetery more than 160 years after his death.",
+    "mainClass": "site",
+    "ogType": "article",
+    "noindex": false,
+    "publicArticle": true,
+    "component": "publications__unknown-civil-war-soldier",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://carriegabaree.com/publications/unknown-civil-war-soldier#article",
+        "url": "https://carriegabaree.com/publications/unknown-civil-war-soldier",
+        "headline": "The 160-Year Journey of an Unknown Civil War Soldier",
+        "description": "Carrie Gabaree recounts the burial of an unidentified Civil War soldier at Arlington National Cemetery more than 160 years after his death.",
+        "inLanguage": "en-US",
+        "author": {
+          "@type": "Person",
+          "name": "Carrie Gabaree",
+          "url": "https://carriegabaree.com/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Carrie Gabaree",
+          "url": "https://carriegabaree.com/"
+        },
+        "datePublished": "2026-11-05",
+        "dateModified": "2026-11-26",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://carriegabaree.com/publications/unknown-civil-war-soldier"
+        },
+        "image": [
+          "https://carriegabaree.com/media/articles/unknown-civil-war-soldier-1.webp",
+          "https://carriegabaree.com/media/articles/unknown-civil-war-soldier-2.webp",
+          "https://carriegabaree.com/media/articles/unknown-civil-war-soldier-3.webp",
+          "https://carriegabaree.com/media/articles/unknown-civil-war-soldier-4.webp",
+          "https://carriegabaree.com/media/articles/unknown-civil-war-soldier-5.webp"
+        ],
+        "isBasedOn": {
+          "@type": "Article",
+          "url": "https://www.arlingtoncemetery.mil/Blog/Post/15242/The-160-Year-Journey-of-an-Unknown-Civil-War-Soldier",
+          "headline": "The 160-Year Journey of an Unknown Civil War Soldier",
+          "author": {
+            "@type": "Organization",
+            "name": "Army National Military Cemeteries Public Affairs Office"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Arlington National Cemetery"
+          }
+        },
+        "creditText": "Written by Carrie Gabaree, with editing by Arlington National Cemetery staff. The original article was published under the byline of the Army National Military Cemeteries Public Affairs Office."
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://carriegabaree.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Publications",
+            "item": "https://carriegabaree.com/publications"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "The 160-Year Journey of an Unknown Civil War Soldier",
+            "item": "https://carriegabaree.com/publications/unknown-civil-war-soldier"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "",
     "title": "Carrie Gabaree | Museum Curator and Public Historian",
     "description": "Carrie Gabaree is a museum curator and public historian specializing in cultural heritage, collections, exhibitions, interpretation, and public engagement.",
@@ -92,7 +254,7 @@
   {
     "slug": "publications",
     "title": "Publications | Carrie Gabaree",
-    "description": "Selected publications by museum curator and public historian Carrie Gabaree about U.S. Army artifacts, military material culture, body armor, and helmets during World War I.",
+    "description": "Articles and publications by Carrie Gabaree on Arlington National Cemetery, military remembrance, U.S. Army artifacts, and World War I material culture.",
     "mainClass": "site",
     "ogType": "website",
     "noindex": false,
@@ -116,7 +278,7 @@
             "@id": "https://carriegabaree.com/publications#webpage",
             "url": "https://carriegabaree.com/publications.html",
             "name": "Publications | Carrie Gabaree",
-            "description": "Selected publications by museum curator and public historian Carrie Gabaree about U.S. Army artifacts, military material culture, body armor, and helmets during World War I.",
+            "description": "Articles and publications by Carrie Gabaree on Arlington National Cemetery, military remembrance, U.S. Army artifacts, and World War I material culture.",
             "isPartOf": {
               "@id": "https://carriegabaree.com/#website"
             },

@@ -1,0 +1,17 @@
+---
+interface Photo {src:string;sourceUrl:string;alt:string;width:number;height:number;}
+interface Props {images:Photo[];}
+const {images}=Astro.props;
+---
+{images.map(image=><figure class="article-photo">
+  <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={'View original photograph: '+image.alt+' (opens in a new tab)'}>
+    <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Source: <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">Arlington National Cemetery<span class="visually-hidden"> (opens in a new tab)</span></a></figcaption>
+</figure>)}
+<style>
+.article-photo{width:100%;margin:2rem 0}
+.article-photo>a{display:block}
+.article-photo img{display:block;width:100%;max-width:100%;height:auto;border-radius:12px}
+.article-photo figcaption{margin-top:.5rem;color:var(--color-text-muted);font-size:.85rem}
+</style>

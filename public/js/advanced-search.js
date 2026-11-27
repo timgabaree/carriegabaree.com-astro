@@ -1,6 +1,9 @@
 import {searchTerms,matchRanges} from './archive-matches.js';
 
 const clean=value=>String(value||'').trim().slice(0,200);
+export function validSearchResultUrl(url,origin,isWebsitePage=false){
+ return url.origin===origin&&(/^\/search\/[a-zA-Z0-9_-]+$/.test(url.pathname)||isWebsitePage&&(/^\/[a-z0-9-]*$/.test(url.pathname)||/^\/publications\/[a-z0-9-]+$/.test(url.pathname)));
+}
 export function readAdvanced(params){
  return {all:clean(params.get('q')),any:clean(params.get('any')),phrase:clean(params.get('phrase')),exclude:clean(params.get('exclude')),scope:['passage','document','site'].includes(params.get('scope'))?params.get('scope'):'passage',type:clean(params.get('type'))};
 }
