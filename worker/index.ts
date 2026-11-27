@@ -132,7 +132,7 @@ async function route(request: Request, env: Env): Promise<Response> {
   const alias=(legacyRedirects as Record<string,string>)[path];
   if(alias)return new Response(null,{status:301,headers:{Location:alias+url.search}});
   if(path==='/sitemap.xsl')return new Response(null,{status:301,headers:{Location:'/sitemap'+url.search}});
-  const resource = /^\/(portfolio\/(?:citations|oralhistories)\/[A-Za-z0-9-]+)(?:\.html|\/)$/.exec(path);
+  const resource = /^\/((?:portfolio\/(?:citations|oralhistories)|publications)\/[A-Za-z0-9-]+)(?:\.html|\/)$/.exec(path);
   if (resource) return new Response(null, {status:301,headers:{Location:'/'+resource[1]+url.search}});
   if (page || /^\/index\.(php|html)$/i.test(path)) {
     return new Response(null, { status: 301, headers: { Location: `${page ? `/${page[1].toLowerCase()}` : '/'}${url.search}` } });

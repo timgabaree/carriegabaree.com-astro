@@ -111,6 +111,16 @@ test('legacy aliases preserve query strings and private files never reach assets
   assert.match(await robots.text(), /Disallow: \//);
 });
 
+test('publication article aliases permanently redirect and preserve queries',async()=>{
+ for(const slug of ['beyond-the-tomb','unknown-civil-war-soldier']){
+  for(const suffix of ['.html','/']){
+   const response=await worker.fetch(new Request(`http://localhost/publications/${slug}${suffix}?source=test`),environment());
+   assert.equal(response.status,301);
+   assert.equal(response.headers.get('Location'),`/publications/${slug}?source=test`);
+  }
+ }
+});
+
 test('security token, no-email success, replay rejection and false conversion', async () => {
   const env = environment();
   const session = await token(env);
