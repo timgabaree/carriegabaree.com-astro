@@ -8,6 +8,7 @@ export async function buildAdvancedSearch(records,outputRoot,pages){
  for(const page of pages){
   const publicArticle=page.publicArticle===true&&/^publications\/[a-z0-9-]+$/.test(page.slug);
   if(page.noindex||(!/^([a-z0-9-]+)?$/.test(page.slug)&&!publicArticle)||['search','archive','sitemap','thank-you','404'].includes(page.slug))continue;
+  if(publicArticle&&records.some(r=>r.sourceUrl==='https://carriegabaree.com/'+page.slug))continue;
   const html=parse(await readFile(path.join(outputRoot,(page.slug||'index')+'.html'),'utf8'));
   const main=html.querySelector('main');if(!main)throw Error('Public page has no main content.');
   main.querySelectorAll('script,style,nav,form,button,header,footer,[hidden]').forEach(node=>node.remove());

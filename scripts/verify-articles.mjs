@@ -47,9 +47,11 @@ for(const article of articles){
  assert.equal(schema.isBasedOn.url,article.sourceUrl);
  assert.equal(schema.isBasedOn.author.name,article.sourceByline);
  assert.equal(schema.datePublished,article.datePublished);
- const entry=advanced.records.find(r=>r.url===route);
+ const approved=JSON.parse(await readFile(new URL('../src/data/archive-approved.json',import.meta.url),'utf8')).records.find(r=>r.public_url==='https://carriegabaree.com'+route);
+ const entry=advanced.records.find(r=>r.url===(approved?'/search/'+approved.id:route));
  assert.ok(entry,'Entire-site search includes article');
- assert.ok(entry.segments[0].content.includes(article.paragraphs.at(-1)));
+ assert.ok(entry.segments.some(s=>s.content.includes(article.paragraphs.at(-1))));
+ if(approved){assert.equal(entry.kind,'Publication');assert.ok(!advanced.records.some(r=>r.url===route),'No duplicate website-page result');}
  if(article.editorialNote)assert.ok(doc.querySelector('.article-source').textContent.includes(article.editorialNote));
  if(process.argv.includes('--source')){
   const response=await fetch(article.sourceUrl);assert.equal(response.status,200);

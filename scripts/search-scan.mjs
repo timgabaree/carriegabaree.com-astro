@@ -55,8 +55,18 @@ export function extractHTML(bytes, url) {
   if (!main) throw Error('Page has no main content; manual review required.');
   const title=(main.querySelector('h1')?.textContent || tree.querySelector('title')?.textContent || '').trim();
   const transcript=main.querySelector('.transcript-content');
+  const article=/^\/publications\/[a-z0-9-]+$/.test(new URL(url).pathname)?main.querySelector('.publication-article'):null;
   let segments=[];
-  if(transcript) {
+  if(article) {
+    for(const selector of ['.article-byline','.article-date','.article-source']){
+      const content=article.querySelector(selector)?.textContent.replace(/\s+/g,' ').replace(/ \(opens in a new tab\)/g,'').trim();
+      if(content)segments.push({locator:'Publication details',content});
+    }
+    article.querySelectorAll('.article-body > p').forEach((p,i)=>{
+      const content=p.textContent.replace(/\s+/g,' ').trim();
+      if(content)segments.push({locator:'Paragraph '+(i+1),content});
+    });
+  } else if(transcript) {
     let speaker='',locator='';
     for(const e of transcript.querySelectorAll('.speaker, .timestamp, .transcript-line')) {
       const text=e.textContent.replace(/\s+/g,' ').trim();
@@ -76,7 +86,7 @@ export function extractHTML(bytes, url) {
     }
   }
   if(!title || !segments.length) throw Error('Title or usable main text missing.');
-  return {url,title:title.slice(0,500),kind:transcript?'oral_history':'archival_item',documentKind:transcript?'transcript':'web_page',segments:splitSegments(segments),pageCount:1,links,warnings:[],sha256:hash(bytes)};
+  return {url,title:title.slice(0,500),kind:article?'publication':transcript?'oral_history':'archival_item',documentKind:article?'publication':transcript?'transcript':'web_page',segments:splitSegments(segments),pageCount:1,links,warnings:[],sha256:hash(bytes)};
 }
 export function extractPDF(bytes, url, title, python) {
   const result=spawnSync(python,[fileURLToPath(new URL('./extract-search-pdf.py',import.meta.url))],{input:bytes,maxBuffer:24*1024*1024,timeout:120000});

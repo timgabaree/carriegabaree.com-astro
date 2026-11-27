@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,writeFile,readFile,rm,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {readAdvanced,advancedParams,hasPhrase,searchAdvanced,validSearchResultUrl} from '../public/js/advanced-search.js';
@@ -54,6 +54,16 @@ test('advanced URL state roundtrips, clamps inputs and rejects unknown scopes',(
  assert.equal(readAdvanced(new URLSearchParams({q:'a'.repeat(500),scope:'evil'})).all.length,200);
  assert.equal(readAdvanced(new URLSearchParams({scope:'evil'})).scope,'passage');
  assert.doesNotThrow(()=>ids([record('A',['<script> hello'])],{all:'[(.*)]'}));
+});
+test('approved article replaces its duplicate website result while unarchived articles remain searchable',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'article-search-test-'));
+ try{
+  await mkdir(join(dir,'publications'));
+  await writeFile(join(dir,'publications/other.html'),'<main><p>Other article text</p></main>');
+  const archived={...record('ARTICLE',['Complete article text']),sourceUrl:'https://carriegabaree.com/publications/article'};
+  const result=await buildAdvancedSearch([archived],dir,[{slug:'publications/article',publicArticle:true},{slug:'publications/other',publicArticle:true,title:'Other'},{slug:'publications/private',noindex:true,publicArticle:true}]);
+  assert.deepEqual(result.map(r=>r.url),['/search/ARTICLE','/publications/other']);
+ }finally{await rm(dir,{recursive:true,force:true});}
 });
 test('advanced dataset includes approved public fields and content pages only, with no forms or private pages',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'advanced-search-test-'));

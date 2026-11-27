@@ -23,6 +23,7 @@ test('passage matching finds bomb word forms and builds excerpts around actual h
 test('original links use physical PDF page locators, never result positions',()=>{
  assert.deepEqual(sourceLink('https://carriegabaree.com/media/book.pdf','PDF page 7'),{href:'https://carriegabaree.com/media/book.pdf#page=7',label:'Open original PDF — page 7'});
  assert.equal(sourceLink('https://carriegabaree.com/transcript','00:19').href,'https://carriegabaree.com/transcript');
+ assert.equal(sourceLink('https://carriegabaree.com/publications/beyond-the-tomb','Paragraph 3').label,'Open original article');
  assert.equal(sourceLink('javascript:alert(1)','PDF page 1'),null);
  assert.equal(sourceLink('https://evil.example/book.pdf','PDF page 1'),null);
  assert.equal(sourceLink('','PDF page 1'),null);

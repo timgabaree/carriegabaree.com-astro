@@ -48,6 +48,13 @@ test('HTML extracts only content and transcript locators, not navigation, forms 
   const transcript=extractHTML(Buffer.from('<main><h1>Interview</h1><div class="transcript-content"><b class="speaker">Jane</b><span class="timestamp">00:12</span><p class="transcript-line">Hello world.</p></div></main>'),origin+'/interview');
   assert.equal(transcript.kind,'oral_history');assert.deepEqual(transcript.segments,[{locator:'00:12',content:'Jane: Hello world.'}]);
 });
+test('publication articles keep byline, date and paragraph text without navigation or photo captions',()=>{
+ const html='<main><article class="publication-article"><h1>Article</h1><p class="article-byline">By Carrie Gabaree</p><p class="article-date">Originally published November 24, 2026</p><aside class="article-source">Original ANC article</aside><div class="article-body"><p>First paragraph.</p><figure><figcaption>Photo credit</figcaption></figure><p>Last paragraph.</p></div><footer><p>Back navigation</p></footer></article></main>';
+ const result=extractHTML(Buffer.from(html),origin+'/publications/article');
+ assert.equal(result.kind,'publication');assert.equal(result.documentKind,'publication');
+ assert.deepEqual(result.segments.map(s=>s.content),['By Carrie Gabaree','Originally published November 24, 2026','Original ANC article','First paragraph.','Last paragraph.']);
+ assert.deepEqual(result.segments.slice(-2).map(s=>s.locator),['Paragraph 1','Paragraph 2']);
+});
 test('discovery follows same-site content links but never generated search results',async()=>{
   const called=[];
   const fetcher=async url=>{called.push(url);if(url.endsWith('sitemap.xml'))return new Response('<urlset><url><loc>'+origin+'/about</loc></url><url><loc>'+origin+'/search/ONE</loc></url></urlset>',{headers:{'content-type':'application/xml'}});return new Response('<main><h1>Page</h1><p>Text</p><a href="/search/ONE">Search</a><a href="https://evil.test">External</a></main>',{headers:{'content-type':'text/html'}});};

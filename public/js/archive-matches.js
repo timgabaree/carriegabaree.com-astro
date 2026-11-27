@@ -19,7 +19,7 @@ export function sourceLink(source,locator){
  if(url.origin!=='https://carriegabaree.com'||url.username||url.password)return null;
  const page=/^PDF page ([1-9]\d*)$/.exec(locator);
  if(/\.pdf$/i.test(url.pathname)&&page){url.hash='page='+page[1];return {href:url.href,label:'Open original PDF — page '+page[1]};}
- return {href:url.href,label:/\.pdf$/i.test(url.pathname)?'Open original PDF':'Open original transcript'};
+ return {href:url.href,label:/\.pdf$/i.test(url.pathname)?'Open original PDF':/^\/publications\//.test(url.pathname)?'Open original article':'Open original transcript'};
 }
 export function highlightText(element,text,terms){
  const fragment=document.createDocumentFragment();let offset=0;
