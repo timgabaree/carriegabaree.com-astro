@@ -18,7 +18,8 @@
     "ENVIRONMENT": "production",
     "PRODUCTION_ENABLED": "true",
     "CONTACT_MODE": "resend",
-    "CONTACT_PROBE_ENABLED": "false"
+    "CONTACT_PROBE_ENABLED": "true",
+    "CONTACT_PROBE_PILOT_DAY": "2026-12-13"
   },
   "durable_objects": {
     "bindings": [

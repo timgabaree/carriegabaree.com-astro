@@ -16,6 +16,7 @@ export interface Env {
   CONTACT_FROM?: string;
   CONTACT_TO?: string;
   CONTACT_PROBE_ENABLED?: string;
+  CONTACT_PROBE_PILOT_DAY?: string;
 }
 
 export const TOPICS: Record<string, string> = contactTopics;
