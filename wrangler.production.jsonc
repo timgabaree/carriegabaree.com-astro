@@ -17,7 +17,8 @@
   "vars": {
     "ENVIRONMENT": "production",
     "PRODUCTION_ENABLED": "true",
-    "CONTACT_MODE": "resend"
+    "CONTACT_MODE": "resend",
+    "CONTACT_PROBE_ENABLED": "false"
   },
   "durable_objects": {
     "bindings": [

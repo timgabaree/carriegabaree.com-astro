@@ -15,6 +15,7 @@ export interface Env {
   RESEND_API_KEY?: string;
   CONTACT_FROM?: string;
   CONTACT_TO?: string;
+  CONTACT_PROBE_ENABLED?: string;
 }
 
 export const TOPICS: Record<string, string> = contactTopics;
@@ -107,15 +108,18 @@ async function readBody(request: Request): Promise<string> {
   return new TextDecoder('utf-8', { fatal: true, ignoreBOM: false }).decode(bytes);
 }
 
-export async function sendMail(data: Record<string, string>, env: Env): Promise<boolean> {
+export async function sendMail(data: Record<string, string>, env: Env, probe?: { id: string; subject: string }): Promise<boolean> {
+  const recordIssue = async (issue: Parameters<typeof persistMailIssue>[1]) => {
+    if (!probe) await persistMailIssue(env, issue);
+  };
   if (env.CONTACT_MODE !== 'resend' || !env.RESEND_API_KEY || !env.CONTACT_FROM || !env.CONTACT_TO) {
-    await persistMailIssue(env, 'send_configuration');
+    await recordIssue('send_configuration');
     return false;
   }
   const text = [
     `Name: ${data.name}`, `Organization: ${data.organization || '(not provided)'}`,
     `Email: ${data.email}`, `Phone: ${data.phone || '(not provided)'}`,
-    `Topic: ${TOPICS[data.topic]}`, '', data.message,
+    `Topic: ${probe ? "Synthetic contact delivery test" : TOPICS[data.topic]}`, '', data.message,
   ].join('\n');
   try {
     const response = await fetch('https://api.resend.com/emails', {
@@ -124,23 +128,23 @@ export async function sendMail(data: Record<string, string>, env: Env): Promise<
       headers: {
         Authorization: `Bearer ${env.RESEND_API_KEY}`,
         'Content-Type': 'application/json',
-        'Idempotency-Key': `contact-${data.csrf_token}`,
+        'Idempotency-Key': probe?.id ?? `contact-${data.csrf_token}`,
       },
       body: JSON.stringify({
         from: env.CONTACT_FROM, to: [env.CONTACT_TO], reply_to: data.email,
-        subject: `${env.ENVIRONMENT === 'production' ? '' : '[STAGING] '}Website inquiry: ${TOPICS[data.topic]}`,
-        tags: [{ name: 'application', value: 'carrie-contact' }, { name: 'environment', value: env.ENVIRONMENT }],
+        subject: probe?.subject ?? `${env.ENVIRONMENT === 'production' ? '' : '[STAGING] '}Website inquiry: ${TOPICS[data.topic]}`,
+        tags: [{ name: 'application', value: probe ? 'carrie-contact-probe' : 'carrie-contact' }, { name: 'environment', value: env.ENVIRONMENT }],
         text,
       }),
     });
-    if (!response.ok) { await persistMailIssue(env, 'send_rejected'); return false; }
+    if (!response.ok) { await recordIssue('send_rejected'); return false; }
     const result = await response.json<{ id?: string }>();
     const accepted = typeof result.id === 'string' && result.id.length > 0;
-    if (!accepted) await persistMailIssue(env, 'send_response_invalid');
+    if (!accepted) await recordIssue('send_response_invalid');
     return accepted;
   } catch {
     // Never log submitted personal data, credentials, or provider response bodies.
-    await persistMailIssue(env, 'send_timeout_or_network');
+    await recordIssue('send_timeout_or_network');
     return false;
   }
 }
