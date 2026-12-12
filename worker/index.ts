@@ -1,3 +1,4 @@
+import { WorkerEntrypoint } from 'cloudflare:workers';
 import {queueTraffic} from './geo-traffic.ts';
 import { handleContact } from './contact.ts';
 import { runContactProbe } from './contact-probe.ts';
@@ -5,6 +6,14 @@ import type { Env } from './contact.ts';
 import { persistMailIssue } from './monitoring.ts';
 import legacyRedirects from '../src/data/legacy-redirects.json' with { type: 'json' };
 export { ContactState } from './state.ts';
+
+// Only Cloudflare Workers with an explicit service binding can invoke this named RPC.
+export class ContactProbe extends WorkerEntrypoint<Env> {
+  async run(scheduledTime: unknown): Promise<'skipped' | 'accepted-for-delivery' | 'send-failed'> {
+    if (typeof scheduledTime !== 'number' || !Number.isSafeInteger(scheduledTime) || scheduledTime % 60_000 !== 0) return 'skipped';
+    return runContactProbe(scheduledTime, this.env);
+  }
+}
 
 const pages = 'publications|oral-histories|contact|privacy|sitemap|thank-you|search';
 const legacyPage = new RegExp(`^/(${pages})(?:/index)?\\.(?:php|html)$`, 'i');

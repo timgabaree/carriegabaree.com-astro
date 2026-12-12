@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import worker from '../worker/index.ts';
+import worker, {ContactProbe} from '../worker/index.ts';
 import { sendMail } from '../worker/contact.ts';
 
 const recipient = 'carrie@carriegabaree.com';
@@ -52,4 +52,23 @@ test('probe failures never write a production incident or send to the wrong mail
   }
   assert.equal(storeWrites,0);
   assert.equal(provider.mock.callCount(),1);
+});
+
+test('private RPC targets only its own recipient, accepts an exact minute and cannot bypass the one-day or disabled gate', async t => {
+  const tick = Date.parse('2026-12-13T14:15:00Z');
+  t.mock.method(Date, 'now', () => tick + 1000);
+  const provider = t.mock.method(globalThis, 'fetch', async () => Response.json({id:'fixture-id'}));
+  const rpc = new ContactProbe({}, base);
+  for (const value of [undefined, null, String(tick), {scheduledTime:tick}, NaN, Infinity, tick+1, tick-60000]) {
+    assert.equal(await rpc.run(value),'skipped');
+  }
+  assert.equal(await new ContactProbe({}, {...base,CONTACT_PROBE_ENABLED:'false'}).run(tick),'skipped');
+  assert.equal(provider.mock.callCount(),0);
+  assert.equal(await rpc.run(tick),'accepted-for-delivery');
+  await run('2026-12-13T14:15Z',base);
+  assert.equal(provider.mock.callCount(),2);
+  const [[, rpcOptions],[, cronOptions]]=provider.mock.calls.map(c=>c.arguments);
+  assert.deepEqual(JSON.parse(rpcOptions.body).to,[recipient]);
+  assert.equal(rpcOptions.headers['Idempotency-Key'],cronOptions.headers['Idempotency-Key']);
+  assert.equal(rpcOptions.body,cronOptions.body);
 });
