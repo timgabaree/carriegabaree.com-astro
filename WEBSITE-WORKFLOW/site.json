@@ -1,4 +1,9 @@
 {
+  "uptimeRobot": {
+    "home": "<title>Carrie Gabaree | Museum Curator and Public Historian</title>",
+    "contact": "name=\"csrf_token\"",
+    "pdf": "/portfolio/armypubs/cmhPub_70-128.pdf"
+  },
   "domain": "carriegabaree.com",
   "branch": "main",
   "worker": "carriegabaree-com-astro-production",

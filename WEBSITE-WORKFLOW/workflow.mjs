@@ -1,6 +1,7 @@
 // Numbered website actions. No remote write happens without a typed confirmation.
 // Shared, dependency-free workflow; site-specific settings live in site.json.
 import fs from 'node:fs';
+import { checkMonitorBuild, checkMonitorLive } from './uptime.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -217,6 +218,7 @@ export async function runWorkflow(root, step, options = {}) {
       console.log('Confirmed Cloudflare version ' + receipt.version + ' at 100% traffic.');
     } else console.log('No local publication receipt yet: checking live content, not claiming a particular deployed version.');
     await verifyLive(root, config);
+    if (config.uptimeRobot) await checkMonitorLive(config);
     for (const args of config.liveChecks ?? []) {
       if (args[0] === 'npm') npm(...args.slice(1));
       else run(process.execPath, args);
@@ -247,6 +249,7 @@ export function validateBuild(root, config) {
       }
     }
   }
+  if (config.uptimeRobot) checkMonitorBuild(dir, config.uptimeRobot);
   walk(dir); assert.ok(files > 0 && html > 0, 'Production build is empty.');
   assert.ok(fs.existsSync(path.join(dir, 'index.html')), 'Home page missing.');
   console.log('Production output: ' + html + ' HTML files, ' + files + ' public files checked for ' + config.domain + '.');

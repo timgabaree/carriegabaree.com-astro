@@ -116,3 +116,9 @@ Setup requires the private archive editor's reviewed-text migration (`0003_revie
 - **Missing saved upload?** Run step 05 again. It must complete before step 06 can publish.
 - **Source changed after upload?** Commit, push and upload the updated revision. A newer GitHub commit does not change a saved Cloudflare version.
 - **Live check failed?** Record the error and inspect the page. Do not blindly rerun the publishing action. Cloudflare keeps prior versions for a separately reviewed rollback.
+
+## UptimeRobot release check
+
+Steps 02 and 05 check the built homepage and contact page against the exact UptimeRobot keywords in site.json, plus any monitored PDF path. Step 07 also checks the live content, HTTPS redirect, production contact readiness and any monitored PDF. It does not send email or edit UptimeRobot.
+
+For every release, open [UptimeRobot](https://dashboard.uptimerobot.com/monitors) and compare the site's actual keyword and URL settings with site.json. Investigate a mismatch before changing either. For an intentional title or URL change, update site.json with the approved HTML or path, then update the matching monitor when the new page is live. Preserve the existing alerts, TLS checks and intervals. After the next poll, confirm the site group is up, including the email monitors, and verify any incident has resolved. If the production page is wrong, repair the page instead of weakening the monitor.
