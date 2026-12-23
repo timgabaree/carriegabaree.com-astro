@@ -21,21 +21,49 @@ import copy from '../data/agent-examples.json';
       <div id="agent-result"><p>Loading the public catalog…</p></div>
     </div>
   </div>
-  <div class="prompt-example">
-    <div class="cap">Try asking a connected assistant</div>
-    <p>“{copy.examplePrompt}”</p>
+  <div class="primer" id="use-your-assistant">
+    <h2>Use this website with your AI assistant</h2>
+    <p>If you use ChatGPT, Claude or Gemini, you can start with a question. A direct connection is optional.</p>
+    <div class="paths">
+      <div>
+        <div class="cap">No setup needed</div>
+        <h3>Simply ask a question</h3>
+        <p>Copy this question into a new chat. If your assistant can browse the web, it can look up the pages for you. Check the links in its answer.</p>
+        <div class="prompt-example">
+          <p id="sample-question">{copy.examplePrompt}</p>
+          <details class="question-sources">
+            <summary>Source links included with the question</summary>
+            <ul>{copy.sourceLinks.map(([label,url]) => <li><a href={url}>{label}</a></li>)}</ul>
+          </details>
+          <button id="copy-question" type="button" hidden>Copy question</button>
+          <span id="question-status" role="status"></span>
+        </div>
+        <p><strong>Then try a follow-up</strong><br/>“{copy.followUp}”</p>
+      </div>
+      <div>
+        <div class="cap">Optional setup</div>
+        <h3>Connect your assistant directly</h3>
+        <p>You may have connected a calendar to another app so it could look up a meeting for you. A website can work in a similar way.</p>
+        <p>Once you add this site in your assistant’s settings, you can ask it to look up information here without pasting a link each time.</p>
+        <p><strong>What can you ask it to do?</strong></p>
+        <ul>{copy.benefits.map(item => <li>{item}</li>)}</ul>
+        <p><strong>What stays private?</strong></p>
+        <p>These tools only read public information. They can’t send an inquiry, book a meeting or make a commitment for you. Your assistant may share parts of your chat with this site, so leave out private details and review your provider’s privacy settings.</p>
+      </div>
+    </div>
   </div>
   <details class="behind">
-    <summary>Connect your own assistant</summary>
+    <summary>Show me how to connect</summary>
     <div>
-      <p id="agent-availability">Choose a compatible app and add this site’s public MCP server. Availability depends on your account and organization.</p>
+      <p>Copy the address below. Open your assistant’s settings and follow the steps for your app. An “MCP server” is the part of this website that answers requests from your assistant.</p>
+      <p id="agent-availability">If you don’t see the option, your account or organization may not support it. You can still use the question above.</p>
       <p><code id="agent-endpoint">/mcp</code> <button id="copy-endpoint" type="button">Copy address</button> <span id="copy-status" role="status"></span></p>
       <ul>
-        <li><a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT</a> — In Plugins, choose Add custom MCP server if your workspace allows it.</li>
-        <li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude</a> — In Connectors, add a custom connector and enter the address above.</li>
-        <li><a href="https://support.google.com/gemini/answer/17209137?hl=en">Gemini</a> — In Connected Apps on the web, add a custom app if your account is eligible.</li>
+        <li><a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT</a> — In Plugins, choose Add, then Add custom MCP server.</li>
+        <li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude</a> — In Plugins, choose Add, then Add custom connector.</li>
+        <li><a href="https://support.google.com/gemini/answer/17209137?hl=en">Gemini</a> — On the web, open Customize, then Connectors and Create custom app.</li>
       </ul>
-      <p>Review the tool list before connecting. These public tools require no site password. Keep private details out of requests. Your assistant may send search terms and other tool inputs to this site.</p>
+      <p>Paste the address into the server URL field. If asked, name the connection and choose “No authentication.” Review the permissions before you connect. Then open a new chat, select the connection if needed and try the question above.</p>
     </div>
   </details>
   <details class="behind">
@@ -50,6 +78,13 @@ import copy from '../data/agent-examples.json';
       <pre role="status" id="agent-proof"></pre>
     </div>
   </details>
+  {('why' in copy && 'whyMore' in copy) && (
+    <div class="purpose">
+      <h2>Why I built this</h2>
+      <p>{String(copy.why)}</p>
+      <p>{String(copy.whyMore)}</p>
+    </div>
+  )}
 </section>
 <script type="module" is:inline src="/js/agent-example.js"></script>
 <style>
@@ -87,8 +122,22 @@ import copy from '../data/agent-examples.json';
   #agent-result :global(.line strong){display:block;color:var(--accent);font-size:14px}
   #agent-result :global(.line p){margin:4px 0}
   #agent-result :global(.links){display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 0}
-  .prompt-example{border-top:1px solid var(--edge);padding:20px 26px 10px}
-  #explore .prompt-example p{font-size:17px;color:var(--deep)}
+  .primer,.purpose{border-top:1px solid var(--edge);padding:clamp(18px,3vw,40px)}
+  #explore .primer h2,#explore .purpose h2{margin-top:0}
+  .paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,52px);margin-top:26px}
+  #explore .paths h3{font-size:22px}
+  .paths ul{padding-left:1.25em;color:#41515a}
+  .paths li{margin:6px 0}
+  .prompt-example,.purpose{background:var(--tint)}
+  .prompt-example{border-left:3px solid var(--accent);padding:18px;margin:18px 0}
+  #explore .prompt-example p{font-size:17px;color:var(--deep);margin-top:0;overflow-wrap:anywhere}
+  .question-sources{margin-bottom:14px;font-size:15px;color:var(--deep)}
+  .question-sources summary{list-style:revert;font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+  .question-sources summary::-webkit-details-marker{display:inline}
+  #question-status{display:block;color:var(--deep);font-size:14px}
+  #question-status:not(:empty){margin-top:8px}
+  #explore .purpose p{max-width:80ch}
+  @media(max-width:840px){.paths{grid-template-columns:minmax(0,1fr)}}
   .behind li{margin:.6em 0;color:#41515a}
   #explore #copy-endpoint{font-size:14px;padding:6px 12px;margin-left:5px}
   .behind{border-top:1px solid var(--edge);padding:0 26px}

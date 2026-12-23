@@ -12,6 +12,6 @@ export function archiveDisplay(records,pages){
   const date=metadata.get(identifier)?.dateCreated;
   const known=record.kind==='Oral history'&&/^\d{4}-\d{2}-\d{2}$/.test(date||'');
   const label=known?new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z')):'';
-  return {...record,identifier,title:label&&!record.title.includes(label)?record.title+' — '+label:record.title};
+  return {...record,identifier,...(known?{interviewDate:date}:{}),title:label&&!record.title.includes(label)?record.title+' — '+label:record.title};
  });
 }

@@ -1,6 +1,6 @@
 {
   "heading": "Using AI assistants for historical research",
-  "teaser": "A compatible assistant can search this site’s public archive index and find original sources. It can also help you explore public history services. The tools share record details and links. You review the sources and decide what to cite.",
+  "teaser": "Find a public archive record and follow the link to its source. Try a search here, or take a research question to the AI assistant you already use.",
   "kicker": "Research guide",
   "title": "What are you researching?",
   "intro": "Browse titles and subjects in the public collection. Open the record for context and check the original before quoting.",
@@ -23,5 +23,37 @@
     ]
   ],
   "theme": "c",
-  "examplePrompt": "Find the two Clark Welch and Ray Albin interviews. List each interview date, archive identifier and source link."
+  "examplePrompt": "Using carriegabaree.com, please find both oral history interviews with Clark Welch and Ray Albin. For each, give the date and archive identifier. Include separate clickable links to the interview, transcript and citation guide for each date. Flag anything you can’t verify.",
+  "followUp": "How can I tell these two interviews apart when I cite them?",
+  "benefits": [
+    "Look up public records by name, title or subject.",
+    "Distinguish interviews with the same title by date and identifier.",
+    "Find source links to check before you cite a record."
+  ],
+  "sourceLinks": [
+    [
+      "CORHC-0002 interview",
+      "https://carriegabaree.com/portfolio/oralhistories/CORHC-0002-clark-welch-ray-albin"
+    ],
+    [
+      "CORHC-0002 transcript",
+      "https://carriegabaree.com/portfolio/oralhistories/CORHC-0002-clark-welch-ray-albin-transcript"
+    ],
+    [
+      "CORHC-0002 citation",
+      "https://carriegabaree.com/portfolio/citations/CORHC-0002-clark-welch-ray-albin-citation"
+    ],
+    [
+      "CORHC-0003 interview",
+      "https://carriegabaree.com/portfolio/oralhistories/CORHC-0003-clark-welch-ray-albin"
+    ],
+    [
+      "CORHC-0003 transcript",
+      "https://carriegabaree.com/portfolio/oralhistories/CORHC-0003-clark-welch-ray-albin-transcript"
+    ],
+    [
+      "CORHC-0003 citation",
+      "https://carriegabaree.com/portfolio/citations/CORHC-0003-clark-welch-ray-albin-citation"
+    ]
+  ]
 }

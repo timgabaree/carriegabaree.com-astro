@@ -52,7 +52,9 @@ function render(data){
         write(article,'p',[r.identifier,r.kind,...r.subjects].filter(Boolean).join(' · '));
         const links=write(article,'div','','links');
         link(links,'Archive record →',r.url);
-        if(r.sourceUrl) link(links,'Original source →',r.sourceUrl);
+        if(r.interviewUrl) link(links,'Interview →',r.interviewUrl);
+        if(r.sourceUrl) link(links,r.transcriptUrl?'Transcript →':'Original source →',r.sourceUrl);
+        if(r.citationUrl) link(links,'Citation guide →',r.citationUrl);
       }
     }else{
       const tim=theme==='tim';
@@ -92,12 +94,41 @@ byId('agent-endpoint').textContent=location.origin+'/mcp';
 if(['127.0.0.1','localhost','[::1]'].includes(location.hostname)){
   byId('agent-availability').textContent='Local preview. This address works only on this computer. Hosted assistants will need the published HTTPS address. The steps below apply after publication.';
 }
-byId('copy-endpoint').onclick=async()=>{
-  try{
-    await navigator.clipboard.writeText(byId('agent-endpoint').textContent);
-    byId('copy-status').textContent='Address copied.';
-  }catch{byId('copy-status').textContent='Select the address and copy it manually.';}
-};
+function enableCopy(button, source, status, label) {
+  const trigger = byId(button);
+  if (!trigger) return;
+  trigger.hidden = false;
+  trigger.onclick = async () => {
+    const content = byId(source);
+    let text = content.textContent;
+    if (source === 'sample-question') {
+      const links = [...document.querySelectorAll('.question-sources a')];
+      text += '\n\n' + links.map(a => a.textContent + ' — ' + a.href).join('\n');
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      document.getElementById(status + '-manual')?.remove();
+      byId(status).textContent = label + ' copied.';
+    } catch {
+      let manual = document.getElementById(status + '-manual');
+      if (!manual) {
+        manual = document.createElement('textarea');
+        manual.id = status + '-manual';
+        manual.readOnly = true;
+        manual.rows = source === 'sample-question' ? 6 : 2;
+        manual.style.width = '100%';
+        manual.setAttribute('aria-label', label + ' to copy');
+        trigger.after(manual);
+      }
+      manual.value = text;
+      manual.focus();
+      manual.select();
+      byId(status).textContent = 'Please copy the selected text manually.';
+    }
+  };
+}
+enableCopy('copy-question', 'sample-question', 'question-status', 'Question');
+enableCopy('copy-endpoint', 'agent-endpoint', 'copy-status', 'Address');
 function status(){
   const n=Number(document.documentElement.dataset.webmcp);
   byId('web-status').textContent=n ? n+' WebMCP tools registered in this browser.' : 'WebMCP is unavailable in this browser. The examples still work here.';

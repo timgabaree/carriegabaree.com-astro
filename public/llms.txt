@@ -73,3 +73,10 @@ Each service is individually scoped; request consultation via [Contact](https://
 
 - [HTML sitemap](https://carriegabaree.com/sitemap): Public pages and media.
 - [Privacy policy](https://carriegabaree.com/privacy): Data collection, use, retention, protection, and visitor choices.
+
+## Direct sources for assistants
+
+- [Assistant guide and example sources](https://carriegabaree.com/assistant-tools)
+- [Public catalog with individual source URLs](https://carriegabaree.com/agent-catalog.json)
+
+Cite the individual pages relevant to the answer. Preserve the complete URLs and distinguish records with similar titles.

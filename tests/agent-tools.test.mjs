@@ -53,3 +53,21 @@ test('archive subject matches do not mix unrelated wars',()=>{
   assert(rows.length>0 && rows.every(r=>r.subjects.includes('Vietnam War')));
   assert(call('search_archive',{query:'Unknown Soldier'}).records.every(r=>r.title.includes('Unknown')));
 });
+
+test('the example supplies direct sources and inquiry drafts retain their public page',async()=>{
+  const {default:guide}=await import('../src/data/agent-examples.json',{with:{type:'json'}});
+  const urls=new Set([...catalog.items,...(catalog.records||[]),...(catalog.engagements||[])].flatMap(row=>Object.values(row)));
+  for(const [label,url] of guide.sourceLinks)assert(label && urls.has(url),url);
+  for(const item of catalog.items)assert.equal(call('prepare_inquiry',{id:item.id}).url,item.url);
+});
+
+test('both Welch and Albin interviews have distinct dates and complete sources',async()=>{
+  const {default:guide}=await import('../src/data/agent-examples.json',{with:{type:'json'}});
+  const {records}=call('search_archive',{query:'Clark Welch and Ray Albin'});
+  assert.deepEqual(call('search_archive',{query:guide.examplePrompt}).records,records);
+  assert.deepEqual(records.map(r=>r.interviewDate).sort(),['2007-08-10','2008-10-01']);
+  for(const row of records){
+    assert.deepEqual(call('get_source',{record:row.identifier}),row);
+    for(const url of [row.interviewUrl,row.transcriptUrl,row.citationUrl])assert(url.includes(row.identifier));
+  }
+});

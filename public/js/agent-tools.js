@@ -25,7 +25,13 @@ export function toolsFor(catalog) {
     const words=[...new Set(term.toLowerCase().match(/[a-z0-9]{2,}/g)||[])].filter(w=>!['the','and','for','with','our','can','are','need','help','want','that','from','this','what','would','how','who','some','an','of','in','interviews','on','about','find','show','me','please'].includes(w));
     return rows.map(item=>{
       const [title,detail]=fields(item).map(x=>x.toLowerCase());
-      if(rows===catalog.records && !words.every(w=>(title+' '+detail).includes(w)))return {item,score:0};
+      if(rows===catalog.records && !words.every(w=>(title+' '+detail).includes(w))){
+        // A full question can contain extra instructions after a precise name or ID.
+        const name=item.title.toLowerCase().split(' — ')[0].replace(/ oral history$/, '');
+        const question=term.toLowerCase();
+        const named=name.length>=6 && question.includes(name);
+        if(!named && !question.includes(item.identifier.toLowerCase()) && !question.includes(item.id.toLowerCase()))return {item,score:0};
+      }
       return {item,score:words.reduce((n,w)=>n+(title.includes(w)?3:detail.includes(w)?1:0),0)};
     }).filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.item);
   };
@@ -37,14 +43,14 @@ export function toolsFor(catalog) {
   });
   add('prepare_inquiry','Return an editable opening note and a contact link. Never sends, saves or books anything.',{id},({id})=>{
     const item=find(id);
-    return {draft:'Hi Carrie,\n\nI’d like to discuss '+item.name+'. '+'Could we set up a consultation?',question:item.question,contact:item.contact,requiresHumanReview:true};
+    return {draft:'Hi Carrie,\n\nI’d like to discuss '+item.name+'. '+'Could we set up a consultation?',question:item.question,url:item.url,contact:item.contact,requiresHumanReview:true};
   });
-  add('search_archive','Search public titles, identifiers and subjects. Returns source links and metadata only. Verify quotations and usage rights with the source.',{query},({query})=>({
+  add('search_archive','Search public titles, identifiers and subjects. Use names or identifiers as keywords. Include each matching interview date, identifier and direct interview, transcript and citation URLs in answers. Verify quotations and usage rights with the source.',{query},({query})=>({
     records:rank(catalog.records,query,r=>[r.title+' '+r.identifier+' '+r.id,r.kind+' '+r.subjects.join(' ')])
   }));
   add('get_source','Find the original source link and citation details of a public record. No reproduction rights are granted.',
-    {record:{type:'string',maxLength:100,description:'Public record ID returned by search_archive'}},({record})=>{
-      const entry=catalog.records.find(r=>r.id===record);
+    {record:{type:'string',maxLength:100,description:'Public record ID or archive identifier, such as CORHC-0002'}},({record})=>{
+      const entry=catalog.records.find(r=>r.id.toLowerCase()===record.trim().toLowerCase()||r.identifier.toLowerCase()===record.trim().toLowerCase());
       if(!entry) throw Error('Use an ID from search_archive.');
       return entry;
     });
