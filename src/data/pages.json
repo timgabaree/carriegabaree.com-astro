@@ -1969,7 +1969,7 @@
   },
   {
     "slug": "portfolio/citations/CORHC-0002-clark-welch-ray-albin-citation",
-    "title": "How to Cite Clark Welch & Ray Albin Oral History | Carrie Gabaree",
+    "title": "Cite Clark Welch & Ray Albin, August 10, 2007 (CORHC-0002) | Carrie Gabaree",
     "description": "Citation information for the Clark Welch and Ray Albin oral-history interview conducted by Carrie Gabaree (Tarasuk) at the First Division Reunion in St. Louis, Missouri, on August 10, 2007.",
     "mainClass": "site",
     "ogType": "article",
@@ -1992,8 +1992,8 @@
           {
             "@type": "WebPage",
             "@id": "https://carriegabaree.com/portfolio/citations/CORHC-0002-clark-welch-ray-albin-citation#webpage",
-            "url": "https://carriegabaree.com/portfolio/citations/CORHC-0002-clark-welch-ray-albin-citation.html",
-            "name": "How to Cite Clark Welch & Ray Albin Oral History | Carrie Gabaree",
+            "url": "https://carriegabaree.com/portfolio/citations/CORHC-0002-clark-welch-ray-albin-citation",
+            "name": "Cite Clark Welch & Ray Albin, August 10, 2007 (CORHC-0002) | Carrie Gabaree",
             "description": "Citation information for the Clark Welch and Ray Albin oral-history interview conducted by Carrie Gabaree (Tarasuk) at the First Division Reunion in St. Louis, Missouri, on August 10, 2007.",
             "isPartOf": {
               "@id": "https://carriegabaree.com/#website"
@@ -2070,7 +2070,7 @@
                 "@type": "ListItem",
                 "position": 4,
                 "name": "Citation",
-                "item": "https://carriegabaree.com/portfolio/citations/CORHC-0002-clark-welch-ray-albin-citation.html"
+                "item": "https://carriegabaree.com/portfolio/citations/CORHC-0002-clark-welch-ray-albin-citation"
               }
             ]
           }
@@ -2081,7 +2081,7 @@
   },
   {
     "slug": "portfolio/citations/CORHC-0003-clark-welch-ray-albin-citation",
-    "title": "How to Cite Clark Welch & Ray Albin Oral History | Carrie Gabaree",
+    "title": "Cite Clark Welch & Ray Albin, October 1, 2008 (CORHC-0003) | Carrie Gabaree",
     "description": "Citation information for the Clark Welch and Ray Albin follow-up oral-history interview conducted by Carrie Gabaree (Tarasuk) with Andrew Woods at the First Division Museum at Cantigny on October 1, 2008.",
     "mainClass": "site",
     "ogType": "article",
@@ -2103,9 +2103,9 @@
           },
           {
             "@type": "WebPage",
-            "@id": "https://carriegabaree.com/portfolio/citations/CORHC-0003-clark-welch-ray-albin-citation-citation#webpage",
-            "url": "https://carriegabaree.com/portfolio/citations/CORHC-0003-clark-welch-ray-albin-citation-citation.html",
-            "name": "How to Cite Clark Welch & Ray Albin Oral History | Carrie Gabaree",
+            "@id": "https://carriegabaree.com/portfolio/citations/CORHC-0003-clark-welch-ray-albin-citation#webpage",
+            "url": "https://carriegabaree.com/portfolio/citations/CORHC-0003-clark-welch-ray-albin-citation",
+            "name": "Cite Clark Welch & Ray Albin, October 1, 2008 (CORHC-0003) | Carrie Gabaree",
             "description": "Citation information for the Clark Welch and Ray Albin follow-up oral-history interview conducted by Carrie Gabaree (Tarasuk) with Andrew Woods at the First Division Museum at Cantigny on October 1, 2008.",
             "isPartOf": {
               "@id": "https://carriegabaree.com/#website"
@@ -2176,13 +2176,13 @@
                 "@type": "ListItem",
                 "position": 3,
                 "name": "Clark Welch & Ray Albin Oral History",
-                "item": "https://carriegabaree.com/portfolio/oralhistories/CORHC-0003-clark-welch-ray-albin-citation.html"
+                "item": "https://carriegabaree.com/portfolio/oralhistories/CORHC-0003-clark-welch-ray-albin"
               },
               {
                 "@type": "ListItem",
                 "position": 4,
                 "name": "Citation",
-                "item": "https://carriegabaree.com/portfolio/citations/CORHC-0003-clark-welch-ray-albin-citation.html"
+                "item": "https://carriegabaree.com/portfolio/citations/CORHC-0003-clark-welch-ray-albin-citation"
               }
             ]
           }

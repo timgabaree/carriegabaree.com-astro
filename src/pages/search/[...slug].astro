@@ -14,8 +14,21 @@ const {records,record}=Astro.props;
 const path=record?'/search/'+record.id:'/search';
 const preview=process.env.ARCHIVE_PREVIEW==='1';
 const browseGroups=record?[]:groupArchiveRecords(records);
+const title = record
+ ? record.title + ' | Archive record ' + record.identifier + ' | Carrie Gabaree'
+ : 'Search Oral Histories and Publications | Carrie Gabaree';
+const description = !record ? 'Search Carrie Gabaree’s oral histories and publications by name, topic or phrase. Browse records and find passages in transcripts and articles.'
+ : record.summary.trim() || (record.subjects.length
+ ? 'Read the transcript of ' + record.title + '. Subjects include ' + record.subjects.join(', ') + '. Archive record ' + record.identifier + '.'
+ : 'Search the text of ' + record.title + ' and open the original publication in Carrie Gabaree’s archive.');
+const schema = [{
+ '@context':'https://schema.org', '@type':record?'ItemPage':'CollectionPage',
+ url:'https://carriegabaree.com'+path, name:title, description,
+ ...(record && {mainEntity:{'@type':'CreativeWork', name:record.title, identifier:record.identifier,
+  ...(record.sourceUrl && {url:record.sourceUrl})}})
+}];
 ---
-<BaseLayout title={(record?record.title:'Search')+' | Carrie Gabaree'} description="Explore oral histories, publications and archival materials." path={path} mainClass="site" noindex={preview}>
+<BaseLayout title={title} description={description} schema={schema} path={path} mainClass="site" noindex={preview}>
  <article class="page-panel archive-page">
   {preview&&<p class="archive-preview-note">Local preview — only website-approved records are included. This view does not publish changes to the live site.</p>}
   {record?<>

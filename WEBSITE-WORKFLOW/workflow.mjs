@@ -1,4 +1,5 @@
-// Numbered website actions. No remote write happens without a typed confirmation.
+// After a verified release, notify IndexNow about public sitemap changes.
+import { indexNow } from './indexnow.mjs';
 // Shared, dependency-free workflow; site-specific settings live in site.json.
 import fs from 'node:fs';
 import { checkMonitorBuild, checkMonitorLive } from './uptime.mjs';
@@ -223,6 +224,7 @@ export async function runWorkflow(root, step, options = {}) {
       if (args[0] === 'npm') npm(...args.slice(1));
       else run(process.execPath, args);
     }
+    if (fs.existsSync(publishedFile)) await indexNow(root, config.domain);
     console.log('\nLive HTTP/content/asset checks passed. No contact email was sent. Review the changed pages visually too.');
   }
 }

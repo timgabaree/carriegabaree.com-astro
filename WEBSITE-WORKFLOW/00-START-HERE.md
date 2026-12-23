@@ -122,3 +122,7 @@ Setup requires the private archive editor's reviewed-text migration (`0003_revie
 Steps 02 and 05 check the built homepage and contact page against the exact UptimeRobot keywords in site.json, plus any monitored PDF path. Step 07 also checks the live content, HTTPS redirect, production contact readiness and any monitored PDF. It does not send email or edit UptimeRobot.
 
 For every release, open [UptimeRobot](https://dashboard.uptimerobot.com/monitors) and compare the site's actual keyword and URL settings with site.json. Investigate a mismatch before changing either. For an intentional title or URL change, update site.json with the approved HTML or path, then update the matching monitor when the new page is live. Preserve the existing alerts, TLS checks and intervals. After the next poll, confirm the site group is up, including the email monitors, and verify any incident has resolved. If the production page is wrong, repair the page instead of weakening the monitor.
+
+## IndexNow
+
+Run `npm run site:verify` after each successful production deployment from the release checkout. Verification checks the public key and sitemap before notifying IndexNow. Keep the ignored .website-workflow-local directory between releases. A new checkout submits the full sitemap once. Later runs send added, changed and removed pages. HTTP 202 means key validation is pending. On failure, retry verification without republishing.
