@@ -10,6 +10,10 @@
       "label": "Home"
     },
     {
+      "href": "/services",
+      "label": "Services"
+    },
+    {
       "href": "/publications",
       "label": "Publications"
     },

@@ -15,7 +15,7 @@ export class ContactProbe extends WorkerEntrypoint<Env> {
   }
 }
 
-const pages = 'publications|oral-histories|contact|privacy|sitemap|thank-you|search';
+const pages = 'publications|oral-histories|services|contact|privacy|sitemap|thank-you|search';
 const legacyPage = new RegExp(`^/(${pages})(?:/index)?\\.(?:php|html)$`, 'i');
 const trailingPage = new RegExp(`^/(${pages})/$`, 'i');
 const csp = "default-src 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https://customer-txz6xqq5qm2ofi03.cloudflarestream.com; media-src 'self' https://media.carriegabaree.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com; frame-src https://customer-txz6xqq5qm2ofi03.cloudflarestream.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
@@ -142,7 +142,7 @@ async function route(request: Request, env: Env): Promise<Response> {
   const alias=(legacyRedirects as Record<string,string>)[path];
   if(alias)return new Response(null,{status:301,headers:{Location:alias+url.search}});
   if(path==='/sitemap.xsl')return new Response(null,{status:301,headers:{Location:'/sitemap'+url.search}});
-  const resource = /^\/((?:portfolio\/(?:citations|oralhistories)|publications)\/[A-Za-z0-9-]+)(?:\.html|\/)$/.exec(path);
+  const resource = /^\/((?:portfolio\/(?:citations|oralhistories)|publications|services)\/[A-Za-z0-9-]+)(?:\.html|\/)$/.exec(path);
   if (resource) return new Response(null, {status:301,headers:{Location:'/'+resource[1]+url.search}});
   if (page || /^\/index\.(php|html)$/i.test(path)) {
     return new Response(null, { status: 301, headers: { Location: `${page ? `/${page[1].toLowerCase()}` : '/'}${url.search}` } });

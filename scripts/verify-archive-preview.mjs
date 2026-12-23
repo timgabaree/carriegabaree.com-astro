@@ -25,7 +25,8 @@ assert.equal(advanced.version,1);
 assert.deepEqual(advanced.records.filter(r=>r.kind!=='Website page'),records.map(r=>({id:r.id,identifier:r.identifier||r.id,url:'/search/'+r.id,title:r.title,kind:r.kind,summary:r.summary,subjects:r.subjects,segments:r.segments})),'Advanced search must use exactly the approved reading text');
 for(const page of advanced.records.filter(r=>r.kind==='Website page')){
  const registeredArticle=pages.some(p=>p.publicArticle===true&&!p.noindex&&'/'+p.slug===page.url&&/^publications\/[a-z0-9-]+$/.test(p.slug));
- assert.ok(/^\/[a-z0-9-]*$/.test(page.url)||registeredArticle,'Only public content pages and registered articles are searchable');assert.ok(page.segments.length===1);
+ const registeredService=pages.some(p=>p.publicService===true&&!p.noindex&&'/'+p.slug===page.url&&/^services\/[a-z0-9-]+$/.test(p.slug));
+ assert.ok(/^\/[a-z0-9-]*$/.test(page.url)||registeredArticle||registeredService,'Only public content pages and registered articles/services are searchable');assert.ok(page.segments.length===1);
  assert.ok(!['/thank-you','/search','/sitemap'].includes(page.url));
 }
 for(const r of records){

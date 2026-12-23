@@ -1,12 +1,14 @@
 ---
 import site from '../data/site.json';
 import articles from '../data/articles.json';
+import services from '../data/services.json';
 interface Props {title:string;description:string;path:string;ogType?:string;noindex?:boolean;schema?:object[];}
 const {title,description,path,ogType='website',noindex=false,schema=[]}=Astro.props;
 const production=import.meta.env.PUBLIC_SITE_ENV==='production';
 const canonical=site.url+path;
 const article=articles.find(a=>path==='/publications/'+a.slug);
-const socialImage=article?.images[0];
+const service=services.find(item=>path==='/services/'+item.slug);
+const socialImage=article?.images[0]??(service?{src:service.image,width:621,height:621,alt:service.imageAlt}:undefined);
 ---
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#111111" /><title>{title}</title><meta name="description" content={description} /><meta name="author" content={site.name} /><meta name="robots" content={!production||noindex?'noindex, nofollow, noarchive':'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 {path!='/404'&&<link rel="canonical" href={canonical} />}<link rel="me" href="https://www.linkedin.com/in/carriegabaree" /><link rel="icon" href="/favicon.ico" /><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

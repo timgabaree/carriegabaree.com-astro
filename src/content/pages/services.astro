@@ -1,0 +1,62 @@
+---
+import services from '../../data/services.json';
+import groups from '../../data/service-groups.json';
+---
+<article class="page-panel services-page">
+  <header class="page-header">
+    <h1>Public History &amp; Digital Heritage Services</h1>
+    <p class="page-intro">Preserve meaningful stories, understand the past and bring history to life. I work with veterans, families, museums, communities and organizations to develop projects grounded in historical evidence and thoughtful interpretation.</p>
+    <p class="services-note">Every engagement begins with a consultation. Scope, deliverables, timeline and a custom quote are agreed together.</p>
+    <a class="button button-primary" href="/contact#contact-inquiry">Request a consultation</a>
+  </header>
+  <nav class="service-category-nav" aria-label="Service categories">
+    {groups.map(group=><a href={'#'+group.id}>{group.label}</a>)}
+  </nav>
+  {groups.map(group=>
+    <section id={group.id} class="service-category" aria-labelledby={group.id+'-heading'}>
+      <h2 id={group.id+'-heading'}>{group.label}</h2>
+      <div class="service-grid">
+        {services.filter(service=>service.category===group.category).map(service=>
+          <article class="service-card">
+            <a class="service-card-link" href={'/services/'+service.slug}>
+              <img src={service.image} alt={service.imageAlt} width="621" height="621" loading="lazy" decoding="async" />
+              <div class="service-card-content">
+                <h3>{service.title}</h3>
+                <p>{service.summary}</p>
+                <span class="service-read-more">Explore this service <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+        )}
+      </div>
+    </section>
+  )}
+  <section class="service-bottom">
+    <h2>Not sure where to begin?</h2>
+    <p>Share a little about what you would like to preserve, research or create. We can discuss the best approach without committing to a project.</p>
+    <a class="button button-primary" href="/contact#contact-inquiry">Contact Carrie</a>
+    <p class="service-disclosure">Professional services are provided through RGE Solutions LLC. Illustrative service images are AI-generated; they do not depict actual clients or completed projects.</p>
+  </section>
+</article>
+<style>
+  .services-page .page-header { margin-bottom: 1.5rem; }
+  .services-note { color:var(--color-text-muted); margin:1rem 0; max-width:740px; }
+  .service-category-nav { display:flex; flex-wrap:wrap; gap:.55rem; margin:1.75rem 0 2.25rem; }
+  .service-category-nav a { padding:.55rem .8rem; border:1px solid var(--color-border); border-radius:8px; color:var(--color-text); text-decoration:none; font-size:.9rem; }
+  .service-category-nav a:hover { border-color:var(--color-primary); color:var(--color-primary); }
+  .service-category { margin:2.5rem 0; scroll-margin-top:6rem; }
+  .service-category h2 { margin-bottom:1rem; font-size:clamp(1.4rem,3vw,1.8rem); }
+  .service-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:1.2rem; }
+  .service-card { overflow:hidden; min-width:0; border:1px solid var(--color-border); background:var(--color-surface-soft); border-radius:var(--radius); }
+  .service-card-link { display:flex; flex-direction:column; height:100%; color:var(--color-text); text-decoration:none; }
+  .service-card-link:hover h3, .service-card-link:focus-visible h3 { color:var(--color-primary); }
+  .service-card-link img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; }
+  .service-card-content { padding:1rem; display:flex; flex-direction:column; flex:1; gap:.65rem; }
+  .service-card-content h3 { font-size:1.08rem; line-height:1.35; margin:0; }
+  .service-card-content p { color:var(--color-text-muted); font-size:.94rem; line-height:1.55; margin:0; }
+  .service-read-more { color:var(--color-primary); font-size:.88rem; font-weight:700; margin-top:auto; padding-top:.5rem; }
+  .service-bottom { border-top:1px solid var(--color-border); padding-top:1.5rem; margin-top:2.5rem; }
+  .service-bottom p { color:var(--color-text-muted); max-width:740px; }
+  .service-disclosure { margin-top:1.5rem; font-size:.85rem; }
+  @media(max-width:600px){ .service-grid{grid-template-columns:1fr;} .service-card-link img{aspect-ratio:4/3;} }
+</style>

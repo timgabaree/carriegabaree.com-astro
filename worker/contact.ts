@@ -1,6 +1,7 @@
 import { randomToken } from './state.ts';
 import { persistMailIssue } from './monitoring.ts';
 import contactTopics from '../src/data/contact-topics.json' with { type: 'json' };
+import services from '../src/data/services.json' with { type: 'json' };
 
 export interface Env {
   GEO_DB?: GeoBindings["GEO_DB"];
@@ -19,7 +20,7 @@ export interface Env {
   CONTACT_PROBE_PILOT_DAY?: string;
 }
 
-export const TOPICS: Record<string, string> = contactTopics;
+export const TOPICS: Record<string, string> = { ...contactTopics, ...Object.fromEntries(services.map(service => [service.topic, service.title])) };
 
 const MAX_BYTES = 51_200;
 const limits: Record<string, number> = {

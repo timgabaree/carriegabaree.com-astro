@@ -1,0 +1,303 @@
+[
+  {
+    "id": "CG-PH-01",
+    "slug": "veteran-and-military-oral-histories",
+    "title": "Veteran & Military Oral Histories",
+    "category": "Oral history and legacy",
+    "summary": "Record a veteran’s military experiences, homecoming and reflections for the next generation.",
+    "description": "Preserve a veteran’s firsthand account of military service, homecoming, family life, and personal experience through a thoughtfully prepared oral-history interview. The project can include historical context, interview documentation, transcription and a preservation plan, with the narrator’s preferences guiding access and use.",
+    "audiences": "Veterans, military families, veterans’ organizations, museums and archives",
+    "deliverables": [
+      "Interview plan",
+      "Recorded narrative",
+      "Agreed transcript and contextual notes",
+      "Preservation guidance"
+    ],
+    "image": "/media/services/01-veteran-and-military-oral-histories.webp",
+    "imageAlt": "Audio recorder, service memorabilia and archival photographs arranged on a desk.",
+    "topic": "service-veteran-and-military-oral-histories",
+    "relatedPortfolio": "/oral-histories"
+  },
+  {
+    "id": "CG-PH-02",
+    "slug": "family-oral-histories",
+    "title": "Family Oral Histories & Legacy Interviews",
+    "category": "Oral history and legacy",
+    "summary": "Preserve the voices, memories and experiences that make your family’s story unique.",
+    "description": "Capture the memories and perspectives of parents, grandparents, and other family members before their stories are lost. Guided, participant-centered interviews turn recollections into an organized record that may be shared privately with loved ones or preserved for future generations.",
+    "audiences": "Families, individuals and caregivers of family collections",
+    "deliverables": [
+      "Interview preparation",
+      "Recorded interviews",
+      "Organized digital materials",
+      "Access preferences"
+    ],
+    "image": "/media/services/02-family-oral-histories.webp",
+    "imageAlt": "Tabletop microphone and family photo album in a welcoming interview setting.",
+    "topic": "service-family-oral-histories",
+    "relatedPortfolio": "/oral-histories"
+  },
+  {
+    "id": "CG-PH-03",
+    "slug": "personal-and-family-history-writing",
+    "title": "Personal & Family Histories, Memoirs & Legacy Books",
+    "category": "Oral history and legacy",
+    "summary": "Turn interviews and historical sources into a personal biography, family chronicle or legacy book.",
+    "description": "Develop a readable narrative from interviews, family photographs, letters and other available sources. The scope may range from a short biographical profile to a full family chronicle or privately shared legacy manuscript, with agreed factual review and source documentation.",
+    "audiences": "Individuals, veterans and families",
+    "deliverables": [
+      "Story outline",
+      "Researched narrative or manuscript",
+      "Captions and source notes",
+      "Revision process"
+    ],
+    "image": "/media/services/03-personal-and-family-history-writing.webp",
+    "imageAlt": "A memoir manuscript with photographs and writing materials.",
+    "topic": "service-personal-and-family-history-writing",
+    "relatedPortfolio": "/publications"
+  },
+  {
+    "id": "CG-PH-04",
+    "slug": "oral-history-project-design",
+    "title": "Oral History Project Design & Management",
+    "category": "Oral history and legacy",
+    "summary": "Design an organized multi-interview collection with clear documentation and stewardship.",
+    "description": "Plan a coherent collection of interviews for an institution, association or community initiative. Consultation can cover goals and scope, narrator selection, interview protocols, informed consent, documentation, metadata, access and long-term stewardship.",
+    "audiences": "Museums, schools, historical societies, veterans’ groups, nonprofits and community organizations",
+    "deliverables": [
+      "Project plan",
+      "Interview framework",
+      "Documentation templates",
+      "Preservation and access recommendations"
+    ],
+    "image": "/media/services/04-oral-history-project-design.webp",
+    "imageAlt": "Interview recorders, organized folders and planning notes on a worktable.",
+    "topic": "service-oral-history-project-design",
+    "relatedPortfolio": "/oral-histories"
+  },
+  {
+    "id": "CG-PH-05",
+    "slug": "historical-and-archival-research",
+    "title": "Historical & Archival Research",
+    "category": "Research and storytelling",
+    "summary": "Answer historical questions through evidence-based archival and primary-source research.",
+    "description": "Investigate historical questions through primary and secondary sources. Define the research question, identify relevant collections and records, evaluate evidence, and synthesize findings with clear source references and appropriate qualifications.",
+    "audiences": "Individuals, authors, museums, educators, businesses and researchers",
+    "deliverables": [
+      "Research plan",
+      "Annotated source notes",
+      "Findings summary or report",
+      "Bibliography"
+    ],
+    "image": "/media/services/05-historical-and-archival-research.webp",
+    "imageAlt": "A historic ledger and archival records being examined in a reading room.",
+    "topic": "service-historical-and-archival-research",
+    "relatedPortfolio": "/publications"
+  },
+  {
+    "id": "CG-PH-06",
+    "slug": "organizational-and-institutional-history",
+    "title": "Organizational, Corporate & Institutional Histories",
+    "category": "Research and storytelling",
+    "summary": "Document the people, milestones and evolution of a business, institution or nonprofit.",
+    "description": "Document an organization’s origins, milestones, people, decisions and evolving role in its community. Interviews and archival research can support anniversary publications, internal knowledge preservation, exhibit narratives and public-facing institutional storytelling.",
+    "audiences": "Businesses, nonprofits, associations, museums, universities and public institutions",
+    "deliverables": [
+      "Research and interview plan",
+      "Historical chronology",
+      "Narrative history",
+      "Supporting source references"
+    ],
+    "image": "/media/services/06-organizational-and-institutional-history.webp",
+    "imageAlt": "Vintage organizational photographs, artifacts and chronology research materials.",
+    "topic": "service-organizational-and-institutional-history",
+    "relatedPortfolio": "/publications"
+  },
+  {
+    "id": "CG-PH-07",
+    "slug": "historic-place-and-property-research",
+    "title": "Historic Place & Property Research",
+    "category": "Research and storytelling",
+    "summary": "Explore the history of a building, landmark, neighborhood or historic site.",
+    "description": "Explore the history of a building, neighborhood, landmark or historic site using available maps, photographs, directories, land records and other documentary sources. Findings can inform a property history, community story or interpretive project; no formal designation, appraisal or legal determination is implied.",
+    "audiences": "Property owners, local organizations, museums and heritage sites",
+    "deliverables": [
+      "Research summary",
+      "Chronology",
+      "Contextual narrative",
+      "Source list"
+    ],
+    "image": "/media/services/07-historic-place-and-property-research.webp",
+    "imageAlt": "Historic building photograph, archival map and architectural plans.",
+    "topic": "service-historic-place-and-property-research",
+    "relatedPortfolio": "/publications"
+  },
+  {
+    "id": "CG-PH-08",
+    "slug": "community-heritage-and-commemoration",
+    "title": "Community Heritage & Commemorative History Projects",
+    "category": "Research and storytelling",
+    "summary": "Document shared history through community heritage projects and commemorations.",
+    "description": "Bring together historical evidence and community perspectives to document a shared place, event, milestone or heritage theme. Develop an accessible historical narrative or project plan suitable for a commemorative publication, event, exhibition or public resource.",
+    "audiences": "Historical societies, civic organizations, municipalities, community groups and nonprofits",
+    "deliverables": [
+      "Research and stakeholder plan",
+      "Thematic narrative",
+      "Commemorative content recommendations"
+    ],
+    "image": "/media/services/08-community-heritage-and-commemoration.webp",
+    "imageAlt": "Anonymous neighborhood postcards, photographs, maps and community memorabilia.",
+    "topic": "service-community-heritage-and-commemoration",
+    "relatedPortfolio": "/publications"
+  },
+  {
+    "id": "CG-PH-09",
+    "slug": "oral-history-audio-preservation",
+    "title": "Oral History Audio Preservation & Transcription",
+    "category": "Digital preservation and collections",
+    "summary": "Preserve existing interviews and recordings through planned digitization and transcription.",
+    "description": "Help preserve existing interviews and historical recordings by assessing available media, planning appropriate conversion and file organization, and producing or coordinating transcripts and documentation. Exact transfer methods, condition limits, rights and delivery formats are agreed before work begins.",
+    "audiences": "Families, veterans, museums, archives and oral-history projects",
+    "deliverables": [
+      "Media assessment",
+      "Agreed digital audio files or conversion plan",
+      "Transcript",
+      "Descriptive documentation"
+    ],
+    "image": "/media/services/09-oral-history-audio-preservation.webp",
+    "imageAlt": "Cassette tapes, headphones and digital audio equipment on an organized workstation.",
+    "topic": "service-oral-history-audio-preservation",
+    "relatedPortfolio": "/oral-histories"
+  },
+  {
+    "id": "CG-PH-10",
+    "slug": "family-archive-digitization",
+    "title": "Family Archive Digitization & Organization",
+    "category": "Digital preservation and collections",
+    "summary": "Organize family photographs, letters, documents and recordings for future access.",
+    "description": "Create a manageable plan for family photographs, letters, documents, recordings and other personal historical materials. Help identify what to prioritize, organize existing digital files, establish consistent descriptive information and select practical capture and preservation workflows.",
+    "audiences": "Families, veterans, personal collectors and small organizations",
+    "deliverables": [
+      "Collection assessment",
+      "Organization and naming plan",
+      "Agreed digital documentation",
+      "Preservation recommendations"
+    ],
+    "image": "/media/services/10-family-archive-digitization.webp",
+    "imageAlt": "Historic photographs, scanning station and archival photo sleeves.",
+    "topic": "service-family-archive-digitization",
+    "relatedPortfolio": null
+  },
+  {
+    "id": "CG-PH-11",
+    "slug": "museum-collections-and-archives-consulting",
+    "title": "Museum Collections & Archives Consulting",
+    "category": "Digital preservation and collections",
+    "summary": "Develop practical collections documentation, inventory and stewardship practices.",
+    "description": "Support responsible stewardship of historical materials through collections assessment, inventory and documentation planning, descriptive practices, access considerations, and collection management workflows. Specialized conservation treatments, monetary appraisals and legal advice are outside the default scope.",
+    "audiences": "Museums, archives, historical societies, universities and cultural organizations",
+    "deliverables": [
+      "Collections assessment",
+      "Prioritized recommendations",
+      "Inventory or documentation templates",
+      "Stewardship plan"
+    ],
+    "image": "/media/services/11-museum-collections-and-archives-consulting.webp",
+    "imageAlt": "Museum storage boxes, carefully catalogued artifacts and collection documentation.",
+    "topic": "service-museum-collections-and-archives-consulting",
+    "relatedPortfolio": null
+  },
+  {
+    "id": "CG-PH-12",
+    "slug": "digital-history-and-online-exhibits",
+    "title": "Digital History & Online Exhibits",
+    "category": "Museum, interpretation and public engagement",
+    "summary": "Bring historic materials and stories to digital audiences through online exhibits.",
+    "description": "Translate historical research and collections into accessible digital narratives. Define a theme, select and interpret materials, develop web-ready stories and captions, and plan digital exhibition or online heritage experiences with attention to accessibility and source attribution.",
+    "audiences": "Museums, cultural organizations, nonprofits and community history initiatives",
+    "deliverables": [
+      "Digital exhibit concept",
+      "Content outline",
+      "Web-ready narrative and captions",
+      "Asset and access recommendations"
+    ],
+    "image": "/media/services/12-digital-history-and-online-exhibits.webp",
+    "imageAlt": "Laptop and tablet displaying an illustrative digital heritage exhibit.",
+    "topic": "service-digital-history-and-online-exhibits",
+    "relatedPortfolio": null
+  },
+  {
+    "id": "CG-PH-13",
+    "slug": "museum-exhibition-development",
+    "title": "Museum Exhibition Research & Curatorial Development",
+    "category": "Museum, interpretation and public engagement",
+    "summary": "Develop exhibition concepts, research, storylines and meaningful interpretation.",
+    "description": "Develop historically grounded exhibition concepts and supporting interpretation. Consultation may address the research framework, exhibition storyline, object selection, interpretive labels, accessibility considerations and practical coordination with the exhibition team.",
+    "audiences": "Museums, galleries, historic sites and cultural institutions",
+    "deliverables": [
+      "Exhibit concept",
+      "Research documentation",
+      "Storyline",
+      "Draft label and object recommendations"
+    ],
+    "image": "/media/services/13-museum-exhibition-development.webp",
+    "imageAlt": "Museum gallery with display cases, thoughtfully arranged objects and subdued exhibit lighting.",
+    "topic": "service-museum-exhibition-development",
+    "relatedPortfolio": null
+  },
+  {
+    "id": "CG-PH-14",
+    "slug": "interpretive-planning-and-historic-site-storytelling",
+    "title": "Interpretive Planning & Historic Site Storytelling",
+    "category": "Museum, interpretation and public engagement",
+    "summary": "Help visitors understand a historic site through thoughtful, evidence-based storytelling.",
+    "description": "Plan how visitors encounter the stories of a site, collection or historical landscape. Develop audience-centered messages and interpretive approaches for panels, tours, audio scripts, visitor materials and digital experiences grounded in documented history.",
+    "audiences": "Historic sites, parks, museums, tourism and heritage organizations",
+    "deliverables": [
+      "Interpretive framework",
+      "Themes and audience objectives",
+      "Draft interpretive content or tour narrative"
+    ],
+    "image": "/media/services/14-interpretive-planning-and-historic-site-storytelling.webp",
+    "imageAlt": "Historic landscape and an illustrative outdoor interpretive sign.",
+    "topic": "service-interpretive-planning-and-historic-site-storytelling",
+    "relatedPortfolio": null
+  },
+  {
+    "id": "CG-PH-15",
+    "slug": "public-history-education-and-programming",
+    "title": "Public History Education & Program Development",
+    "category": "Museum, interpretation and public engagement",
+    "summary": "Design accessible public-history learning experiences and resources.",
+    "description": "Make history approachable through audience-appropriate learning experiences, talks, workshops, activity guides, and program concepts. Develop historically grounded educational resources that connect individual stories, objects and broader context with learners’ needs.",
+    "audiences": "Schools, museums, libraries, historical societies and community organizations",
+    "deliverables": [
+      "Program plan",
+      "Learning objectives",
+      "Educational content or activity guide",
+      "Implementation recommendations"
+    ],
+    "image": "/media/services/15-public-history-education-and-programming.webp",
+    "imageAlt": "Educational activity materials and historical object replicas arranged on a program table.",
+    "topic": "service-public-history-education-and-programming",
+    "relatedPortfolio": null
+  },
+  {
+    "id": "CG-PH-16",
+    "slug": "historical-writing-and-editorial-services",
+    "title": "Historical Writing, Editing & Fact-Checking",
+    "category": "Research and storytelling",
+    "summary": "Develop engaging, accurately sourced historical writing and editorial content.",
+    "description": "Transform complex historical information into clear, engaging, accurately sourced content for public audiences. Work can include articles, interpretive text, biographical sketches, captions, editorial feedback, source review and historical context, with the intended publication and review scope agreed in advance.",
+    "audiences": "Authors, museums, nonprofits, publishers, businesses and educators",
+    "deliverables": [
+      "Draft or edited text",
+      "Source notes",
+      "Factual review and agreed revision rounds"
+    ],
+    "image": "/media/services/16-historical-writing-and-editorial-services.webp",
+    "imageAlt": "Historical writing and editorial materials on a scholarly desk.",
+    "topic": "service-historical-writing-and-editorial-services",
+    "relatedPortfolio": "/publications"
+  }
+]

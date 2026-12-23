@@ -1,0 +1,22 @@
+[
+  {
+    "category": "Oral history and legacy",
+    "id": "oral-history-legacy",
+    "label": "Oral history & legacy"
+  },
+  {
+    "category": "Research and storytelling",
+    "id": "research-storytelling",
+    "label": "Research & storytelling"
+  },
+  {
+    "category": "Digital preservation and collections",
+    "id": "digital-preservation",
+    "label": "Digital preservation & collections"
+  },
+  {
+    "category": "Museum, interpretation and public engagement",
+    "id": "museum-public-engagement",
+    "label": "Museums & public engagement"
+  }
+]

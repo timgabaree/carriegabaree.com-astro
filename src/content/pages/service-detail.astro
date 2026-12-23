@@ -1,0 +1,53 @@
+---
+import services from '../../data/services.json';
+interface Props { slug:string; }
+const {slug}=Astro.props;
+const service=services.find(item=>'services/'+item.slug===slug);
+if(!service)throw new Error('Unknown public-history service: '+slug);
+const consultation='/contact?topic='+encodeURIComponent(service.topic)+'#contact-inquiry';
+const related=services.filter(item=>item.category===service.category&&item.slug!==service.slug).slice(0,3);
+---
+<article class="page-panel service-detail">
+  <nav class="service-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services">Services</a><span aria-hidden="true">/</span><span aria-current="page">{service.title}</span></nav>
+  <div class="service-detail-hero">
+    <div>
+      <p class="eyebrow">{service.category}</p>
+      <h1>{service.title}</h1>
+      <p class="page-intro">{service.description}</p>
+      <a class="button button-primary" href={consultation}>Request a consultation</a>
+      <p class="detail-note">Custom scope, timeline and quote following consultation.</p>
+    </div>
+    <figure><img src={service.image} alt={service.imageAlt} width="621" height="621" fetchpriority="high" decoding="async"/><figcaption>Illustrative image, AI-generated.</figcaption></figure>
+  </div>
+  <div class="service-detail-grid">
+    <section class="content-card"><h2>Who this is for</h2><p>{service.audiences}.</p></section>
+    <section class="content-card"><h2>Possible deliverables</h2><ul>{service.deliverables.map(item=><li>{item}</li>)}</ul></section>
+  </div>
+  <section class="service-next">
+    <h2>Start with a conversation</h2>
+    <p>Tell me about your objectives, intended audience, timeline and the historical material you already have. We will discuss an appropriate scope and approach before work begins. Please do not send private recordings, sensitive records or restricted archival materials with an initial inquiry.</p>
+    <a class="button button-primary" href={consultation}>Discuss this project</a>
+    {service.relatedPortfolio&&<p class="portfolio-link">Explore my related work in <a href={service.relatedPortfolio}>{service.relatedPortfolio==='/oral-histories'?'the oral-history portfolio':'publications'}</a>.</p>}
+  </section>
+  <section class="service-related"><h2>Related services</h2><ul>{related.map(item=><li><a href={'/services/'+item.slug}>{item.title}</a></li>)}</ul><p><a href="/services">View all services</a></p></section>
+  <p class="service-disclosure">Professional services are provided through RGE Solutions LLC.</p>
+</article>
+<style>
+  .service-breadcrumb { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem; margin-bottom:1.5rem; color:var(--color-text-muted); font-size:.9rem; }
+  .service-breadcrumb a,.portfolio-link a,.service-related a { color:var(--color-primary); }
+  .service-detail-hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr); gap:clamp(1.5rem,4vw,3rem); align-items:start; }
+  .service-detail-hero h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.15;margin:.25rem 0 1rem;}
+  .service-detail-hero figure{margin:0;}
+  .service-detail-hero img{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--radius);}
+  .service-detail-hero figcaption,.detail-note,.service-disclosure{font-size:.85rem;color:var(--color-text-muted);margin-top:.6rem;}
+  .service-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0;}
+  .service-detail-grid li{color:var(--color-text-muted);margin-bottom:.3rem;}
+  .service-next{margin:2rem 0;max-width:800px;}
+  .service-next h2,.service-related h2{margin-bottom:.7rem;}
+  .service-next p{color:var(--color-text-muted);line-height:1.65;}
+  .portfolio-link{margin-top:1.1rem;}
+  .service-related{border-top:1px solid var(--color-border);padding-top:1.5rem;}
+  .service-related li{margin-bottom:.45rem;}
+  .service-disclosure{margin-top:1.5rem;}
+  @media(max-width:760px){.service-detail-hero,.service-detail-grid{grid-template-columns:1fr;}.service-detail-hero figure{max-width:520px;}}
+</style>

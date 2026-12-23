@@ -108,14 +108,19 @@
     "alt": "Walter Mendygral wearing military flight gear beside an aircraft, circa December 1941",
     "title": "Walter Mendygral — Side A (photograph circa December 1941)",
     "page": "/portfolio/oralhistories/CGDA-0001-walter-mendygral-side-a",
-    "additionalPages": ["/oral-histories", "/portfolio/oralhistories/CGDA-0001-walter-mendygral-side-a-preservation"]
+    "additionalPages": [
+      "/oral-histories",
+      "/portfolio/oralhistories/CGDA-0001-walter-mendygral-side-a-preservation"
+    ]
   },
   {
     "src": "/media/walter-mendygral-army-1200x900.webp",
     "alt": "Walter Mendygral wearing military flight gear beside an aircraft, circa December 1941",
     "title": "Walter Mendygral — Side B (photograph circa December 1941)",
     "page": "/portfolio/oralhistories/CGDA-0001-walter-mendygral-side-b",
-    "additionalPages": ["/portfolio/oralhistories/CGDA-0001-walter-mendygral-side-b-preservation"]
+    "additionalPages": [
+      "/portfolio/oralhistories/CGDA-0001-walter-mendygral-side-b-preservation"
+    ]
   },
   {
     "src": "/media/carriegabaree-header-192x192.webp",
@@ -136,5 +141,149 @@
     "src": "/media/return-to-publications-200x150.webp",
     "alt": "Return to publications icon",
     "page": "/portfolio/citations/cmhpub70-128"
+  },
+  {
+    "src": "/media/services/01-veteran-and-military-oral-histories.webp",
+    "alt": "Audio recorder, service memorabilia and archival photographs arranged on a desk.",
+    "page": "/services/veteran-and-military-oral-histories",
+    "title": "Veteran & Military Oral Histories",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/02-family-oral-histories.webp",
+    "alt": "Tabletop microphone and family photo album in a welcoming interview setting.",
+    "page": "/services/family-oral-histories",
+    "title": "Family Oral Histories & Legacy Interviews",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/03-personal-and-family-history-writing.webp",
+    "alt": "A memoir manuscript with photographs and writing materials.",
+    "page": "/services/personal-and-family-history-writing",
+    "title": "Personal & Family Histories, Memoirs & Legacy Books",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/04-oral-history-project-design.webp",
+    "alt": "Interview recorders, organized folders and planning notes on a worktable.",
+    "page": "/services/oral-history-project-design",
+    "title": "Oral History Project Design & Management",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/05-historical-and-archival-research.webp",
+    "alt": "A historic ledger and archival records being examined in a reading room.",
+    "page": "/services/historical-and-archival-research",
+    "title": "Historical & Archival Research",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/06-organizational-and-institutional-history.webp",
+    "alt": "Vintage organizational photographs, artifacts and chronology research materials.",
+    "page": "/services/organizational-and-institutional-history",
+    "title": "Organizational, Corporate & Institutional Histories",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/07-historic-place-and-property-research.webp",
+    "alt": "Historic building photograph, archival map and architectural plans.",
+    "page": "/services/historic-place-and-property-research",
+    "title": "Historic Place & Property Research",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/08-community-heritage-and-commemoration.webp",
+    "alt": "Anonymous neighborhood postcards, photographs, maps and community memorabilia.",
+    "page": "/services/community-heritage-and-commemoration",
+    "title": "Community Heritage & Commemorative History Projects",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/09-oral-history-audio-preservation.webp",
+    "alt": "Cassette tapes, headphones and digital audio equipment on an organized workstation.",
+    "page": "/services/oral-history-audio-preservation",
+    "title": "Oral History Audio Preservation & Transcription",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/10-family-archive-digitization.webp",
+    "alt": "Historic photographs, scanning station and archival photo sleeves.",
+    "page": "/services/family-archive-digitization",
+    "title": "Family Archive Digitization & Organization",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/11-museum-collections-and-archives-consulting.webp",
+    "alt": "Museum storage boxes, carefully catalogued artifacts and collection documentation.",
+    "page": "/services/museum-collections-and-archives-consulting",
+    "title": "Museum Collections & Archives Consulting",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/12-digital-history-and-online-exhibits.webp",
+    "alt": "Laptop and tablet displaying an illustrative digital heritage exhibit.",
+    "page": "/services/digital-history-and-online-exhibits",
+    "title": "Digital History & Online Exhibits",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/13-museum-exhibition-development.webp",
+    "alt": "Museum gallery with display cases, thoughtfully arranged objects and subdued exhibit lighting.",
+    "page": "/services/museum-exhibition-development",
+    "title": "Museum Exhibition Research & Curatorial Development",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/14-interpretive-planning-and-historic-site-storytelling.webp",
+    "alt": "Historic landscape and an illustrative outdoor interpretive sign.",
+    "page": "/services/interpretive-planning-and-historic-site-storytelling",
+    "title": "Interpretive Planning & Historic Site Storytelling",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/15-public-history-education-and-programming.webp",
+    "alt": "Educational activity materials and historical object replicas arranged on a program table.",
+    "page": "/services/public-history-education-and-programming",
+    "title": "Public History Education & Program Development",
+    "additionalPages": [
+      "/services"
+    ]
+  },
+  {
+    "src": "/media/services/16-historical-writing-and-editorial-services.webp",
+    "alt": "Historical writing and editorial materials on a scholarly desk.",
+    "page": "/services/historical-writing-and-editorial-services",
+    "title": "Historical Writing, Editing & Fact-Checking",
+    "additionalPages": [
+      "/services"
+    ]
   }
 ]

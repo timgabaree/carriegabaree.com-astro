@@ -6,4 +6,4 @@ export function getStaticPaths(){return pages.map(page=>({params:{path:page.slug
 const {page}=Astro.props;
 const Content=components['../content/pages/'+page.component+'.astro'] as any;
 ---
-<BaseLayout {...page} path={'/'+page.slug}><Content /></BaseLayout>
+<BaseLayout {...page} path={'/'+page.slug}><Content slug={page.slug} /></BaseLayout>

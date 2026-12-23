@@ -36,7 +36,14 @@
     form.setAttribute('aria-describedby', 'contact-form-status contact-required-fields');
   }
 
-  const requestedStatus = new URLSearchParams(window.location.search).get('status');
+  const params = new URLSearchParams(window.location.search);
+  const requestedStatus = params.get('status');
+  const requestedTopic = params.get('topic');
+  const topicField = form.querySelector('select[name="topic"]');
+  // Only select an actual enabled option; do not trust or insert query-string HTML.
+  if (requestedTopic && topicField && Array.from(topicField.options).some(option => !option.disabled && option.value === requestedTopic)) {
+    topicField.value = requestedTopic;
+  }
 
   if (requestedStatus && Object.hasOwn(statusMessages, requestedStatus)) {
     showStatus(statusMessages[requestedStatus]);
