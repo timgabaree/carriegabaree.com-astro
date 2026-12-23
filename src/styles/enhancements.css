@@ -2,3 +2,4 @@
 
 @media(min-width:901px) and (max-width:1260px){.site-nav{gap:.35rem}.site-nav a{padding:.5rem .65rem}.site-header-inner{gap:1rem}}
 #contact-inquiry{scroll-margin-top:6rem}
+.contact-hero a[href="/services"],.page-intro a[href^="/services#"]{color:var(--color-primary)}

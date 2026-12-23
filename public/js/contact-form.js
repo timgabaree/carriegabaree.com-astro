@@ -45,6 +45,20 @@
     topicField.value = requestedTopic;
   }
 
+  const heading = document.getElementById('inquiry-heading');
+  if (topicField && heading) {
+    const defaultHeading = heading.textContent;
+    function showInquiryTopic() {
+      const selected = topicField.selectedOptions[0];
+      heading.textContent = selected?.value.startsWith('service-')
+        ? 'Consultation for ' + selected.label
+        : defaultHeading;
+    }
+    showInquiryTopic();
+    topicField.addEventListener('change', showInquiryTopic);
+    window.addEventListener('pageshow', showInquiryTopic);
+  }
+
   if (requestedStatus && Object.hasOwn(statusMessages, requestedStatus)) {
     showStatus(statusMessages[requestedStatus]);
   }
