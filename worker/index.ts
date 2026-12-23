@@ -77,6 +77,15 @@ function secure(response: Response, request: Request, env: Env): Response {
   const searchRuntime=['/search','/archive-index/pagefind-worker.js'].includes(new URL(request.url).pathname);
   // Native browser XML viewers use inline styles to hide the raw source and format the tree.
   const sitemapXml = new URL(request.url).pathname === '/sitemap.xml' && [200, 304].includes(result.status) && /^application\/xml(?:;|$)/i.test(result.headers.get('Content-Type') ?? '');
+  // A complete HTML transcript is preferred to its downloadable copy.
+  // The standalone Army publication has no equivalent full HTML edition.
+  const path = new URL(request.url).pathname;
+  if (env.ENVIRONMENT === 'production' && [200,206,304].includes(result.status) &&
+      /^application\/pdf(?:;|$)/i.test(result.headers.get('Content-Type') ?? '')) {
+    const canonical = /^\/portfolio\/oralhistories\/[A-Za-z0-9-]+-transcript\.pdf$/.test(path)
+      ? path.slice(0,-4) : path === '/portfolio/armypubs/cmhPub_70-128.pdf' ? path : null;
+    if (canonical) result.headers.append('Link', '<https://carriegabaree.com' + canonical + '>; rel="canonical"');
+  }
   const policy = sitemapXml ? csp.replace("style-src 'self'", "style-src 'self' 'unsafe-inline'") : csp;
   result.headers.set('Content-Security-Policy', searchRuntime ? policy.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'") : policy);
   if (new URL(request.url).protocol === 'https:') result.headers.set('Strict-Transport-Security', 'max-age=31536000');

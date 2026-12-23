@@ -184,3 +184,15 @@ test('preservation downloads stream WAV masters with catalog filenames', async (
     assert.equal(await r.text(), 'RIFF');
   }
 });
+
+test('PDF canonicals distinguish complete transcripts and standalone books', async () => {
+  const env = environment({ASSETS:{fetch:async()=>new Response('pdf',{headers:{'Content-Type':'application/pdf'}})}});
+  for(const path of ['/portfolio/oralhistories/CGDA-0001-walter-mendygral-side-b-transcript.pdf','/portfolio/armypubs/cmhPub_70-128.pdf']){
+    const url = 'https://carriegabaree.com'+path;
+    const response = await worker.fetch(new Request(url+'?source=archive'),env);
+    const target = path.includes('transcript') ? url.slice(0,-4) : url;
+    assert.equal(response.headers.get('Link'),'<'+target+'>; rel="canonical"');
+  }
+  const missing=await worker.fetch(new Request('https://carriegabaree.com/portfolio/oralhistories/missing-transcript.pdf'),environment({ASSETS:{fetch:async()=>new Response(null,{status:404})}}));
+  assert.equal(missing.headers.get('Link'),null);
+});
