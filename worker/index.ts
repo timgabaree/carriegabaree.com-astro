@@ -1,4 +1,5 @@
 import { WorkerEntrypoint } from 'cloudflare:workers';
+import {agents} from './agents.ts';
 import {queueTraffic} from './geo-traffic.ts';
 import { handleContact } from './contact.ts';
 import { runContactProbe } from './contact-probe.ts';
@@ -101,6 +102,8 @@ function secure(response: Response, request: Request, env: Env): Response {
   } else if (/text\/html|text\/css|javascript/.test(result.headers.get('Content-Type') ?? '')) {
     result.headers.set('Cache-Control', 'no-cache');
   }
+  if (result.headers.get('Content-Type')?.includes('text/html') && result.ok)
+    result.headers.append('Link','</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"');
   return result;
 }
 
@@ -108,6 +111,8 @@ async function route(request: Request, env: Env): Promise<Response> {
   const blocked = await authorize(request, env);
   if (blocked) return blocked;
   const url = new URL(request.url);
+  const agentResponse=await agents(request, env.ASSETS, env.ENVIRONMENT==='local');
+  if(agentResponse) return agentResponse;
   let path: string;
   try { path = decodeURIComponent(url.pathname); }
   catch { return new Response('Bad request', { status: 400 }); }

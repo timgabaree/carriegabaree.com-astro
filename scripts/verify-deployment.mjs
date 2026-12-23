@@ -19,7 +19,7 @@ const get=async(p,init={})=>{
 };
 const pages=JSON.parse(fs.readFileSync(new URL('../src/data/pages.json',import.meta.url)));
 const archive=JSON.parse(fs.readFileSync(new URL('../src/data/archive-approved.json',import.meta.url)));
-for(const p of [...pages,{slug:'sitemap'},{slug:'search'},...archive.records.map(r=>({slug:'search/'+r.id}))]){
+for(const p of [...pages,{slug:'assistant-tools'},{slug:'sitemap'},{slug:'search'},...archive.records.map(r=>({slug:'search/'+r.id}))]){
  const r=await get('/'+p.slug);assert.equal(r.status,200,p.slug);assert.ok(r.headers.get('content-security-policy'));assert.equal(r.headers.get('x-content-type-options'),'nosniff');
  const html=await r.text();assert.match(html,/<main/);assert.match(html,new RegExp('data-analytics-enabled="'+(mode==='production'?'true':'false')+'"'));
  if(mode!=='production')assert.match(r.headers.get('x-robots-tag'),/noindex/);checks+=6;

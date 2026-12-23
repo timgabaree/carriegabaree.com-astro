@@ -24,13 +24,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "build:staging": "PUBLIC_SITE_ENV=staging npm run build",
-    "build:production": "PUBLIC_SITE_ENV=production npm run build && node scripts/verify-archive-preview.mjs --production && node scripts/verify-articles.mjs --production",
+    "build:production": "PUBLIC_SITE_ENV=production npm run build && node scripts/verify-archive-preview.mjs --production && node scripts/verify-articles.mjs --production && node scripts/check-agents.mjs",
     "preview": "wrangler dev --ip 127.0.0.1 --var ENVIRONMENT:local",
     "test": "node --import ./tests/cloudflare-worker-test-shim.mjs --test tests/*.test.mjs",
     "test:site": "node scripts/verify-site.mjs",
     "deploy:staging": "npm run check && npm test && npm run build:staging && wrangler deploy"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
     "astro": "^7.4.2",
     "svix": "^2.9.1"
   },

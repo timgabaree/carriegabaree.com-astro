@@ -8,6 +8,7 @@ import groups from '../../data/service-groups.json';
     <p class="page-intro">Preserve meaningful stories, understand the past and bring history to life. I work with veterans, families, museums, communities and organizations to develop projects grounded in historical evidence and thoughtful interpretation.</p>
     <p class="services-note">Every engagement begins with a consultation. Scope, deliverables, timeline and a custom quote are agreed together.</p>
     <a class="button button-primary" href="/contact#contact-inquiry">Request a consultation</a>
+    <p class="assistant-note"><a href="/assistant-tools">Explore the archive with an AI assistant →</a></p>
   </header>
   <nav class="service-category-nav" aria-label="Service categories">
     {groups.map(group=><a href={'#'+group.id}>{group.label}</a>)}
@@ -60,3 +61,5 @@ import groups from '../../data/service-groups.json';
   .service-disclosure { margin-top:1.5rem; font-size:.85rem; }
   @media(max-width:600px){ .service-grid{grid-template-columns:1fr;} .service-card-link img{aspect-ratio:4/3;} }
 </style>
+
+<style>.assistant-note{font-size:15px;margin:20px 0;text-align:center}.assistant-note a{color:inherit;text-decoration:underline;text-underline-offset:4px}</style>

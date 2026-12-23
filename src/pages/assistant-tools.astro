@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import AgentExample from '../components/AgentExample.astro';
+const title="AI assistant tools | Carrie Gabaree";
+const description="Find a public record by subject, name or title. Try it here or use a compatible assistant to locate the original source.";
+const schema={"@context":"https://schema.org","@type":"WebPage",name:title,description,url:"https://carriegabaree.com/assistant-tools"};
+---
+<Layout {title} {description} path="/assistant-tools" schema={[schema]}>
+<AgentExample />
+</Layout>

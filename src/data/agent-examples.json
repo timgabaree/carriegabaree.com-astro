@@ -1,0 +1,27 @@
+{
+  "heading": "Using AI assistants for historical research",
+  "teaser": "A compatible assistant can search this site’s public archive index and find original sources. It can also help you explore public history services. The tools share record details and links. You review the sources and decide what to cite.",
+  "kicker": "Research guide",
+  "title": "What are you researching?",
+  "intro": "Browse titles and subjects in the public collection. Open the record for context and check the original before quoting.",
+  "label": "Or enter a name, title or subject",
+  "placeholder": "Nicole Smith",
+  "result": "Public archive records",
+  "behind": "This guide makes approved titles, identifiers and source links available through MCP and WebMCP. The tools do not distribute transcript text or recordings.",
+  "examples": [
+    [
+      "Vietnam War interviews",
+      "Vietnam War"
+    ],
+    [
+      "Operation Desert Storm",
+      "Operation Desert Storm"
+    ],
+    [
+      "The Unknown Soldier",
+      "Unknown Soldier"
+    ]
+  ],
+  "theme": "c",
+  "examplePrompt": "Find the two Clark Welch and Ray Albin interviews. List each interview date, archive identifier and source link."
+}

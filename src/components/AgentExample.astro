@@ -1,0 +1,103 @@
+---
+import copy from '../data/agent-examples.json';
+---
+<section id="explore" data-theme={copy.theme} class="assistant-example">
+  <header class="intro"><h1>{copy.heading}</h1><p>{copy.teaser}</p></header>
+  <noscript>To try the examples, turn on JavaScript. You can also use the regular site links.</noscript>
+  <div class="lab">
+    <div class="choices">
+      <div class="cap">{copy.kicker}</div>
+      <h2>{copy.title}</h2>
+      <p>{copy.intro}</p>
+      <div class="presets">
+        {copy.examples.map(([label,query],i)=><button type="button" data-query={query} aria-pressed={i===0?'true':'false'}>{label}<span aria-hidden="true">→</span></button>)}
+      </div>
+      <label for="agent-query">{copy.label}</label>
+      <div class="searchline"><input id="agent-query" type="text" maxlength="140" autocomplete="off" placeholder={copy.placeholder}/><button id="agent-find" type="button">Explore</button></div>
+      <small>Your search runs in this browser. Please leave out private details.</small>
+    </div>
+    <div class="answer" aria-live="polite" aria-atomic="true">
+      <div class="cap" id="agent-source">{copy.result}</div>
+      <div id="agent-result"><p>Loading the public catalog…</p></div>
+    </div>
+  </div>
+  <div class="prompt-example">
+    <div class="cap">Try asking a connected assistant</div>
+    <p>“{copy.examplePrompt}”</p>
+  </div>
+  <details class="behind">
+    <summary>Connect your own assistant</summary>
+    <div>
+      <p id="agent-availability">Choose a compatible app and add this site’s public MCP server. Availability depends on your account and organization.</p>
+      <p><code id="agent-endpoint">/mcp</code> <button id="copy-endpoint" type="button">Copy address</button> <span id="copy-status" role="status"></span></p>
+      <ul>
+        <li><a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT</a> — In Plugins, choose Add custom MCP server if your workspace allows it.</li>
+        <li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Claude</a> — In Connectors, add a custom connector and enter the address above.</li>
+        <li><a href="https://support.google.com/gemini/answer/17209137?hl=en">Gemini</a> — In Connected Apps on the web, add a custom app if your account is eligible.</li>
+      </ul>
+      <p>Review the tool list before connecting. These public tools require no site password. Keep private details out of requests. Your assistant may send search terms and other tool inputs to this site.</p>
+    </div>
+  </details>
+  <details class="behind">
+    <summary>About the technology</summary>
+    <div>
+      <p>{copy.behind} The examples use the same public information and rules available to compatible assistants. No language model reads your search. You decide whether to make contact.</p>
+      <p><a href="/agent-catalog.json">Public catalog</a> · <a href="/.well-known/api-catalog">API discovery</a> · <a href="/agent-tools.json">Tool descriptions</a></p>
+
+      <p id="web-status"></p>
+      <button type="button" id="agent-check">Test the MCP connection</button>
+      <button type="button" id="a2a-check" hidden>Try a local A2A request</button>
+      <pre role="status" id="agent-proof"></pre>
+    </div>
+  </details>
+</section>
+<script type="module" is:inline src="/js/agent-example.js"></script>
+<style>
+  .assistant-example {--deep:#19374b;--accent:#855a21;--tint:#f5f2e9;--edge:#d9d8ce;--highlight:#e7c28e;
+    scroll-margin-top:108px; width:min(calc(100% - 40px),1120px); margin:28px auto; text-align:left;
+    color:#20303a; background:#fff; border-radius:19px; overflow:hidden; border:1px solid var(--edge);
+    box-shadow:0 6px 22px #142a4310;font:16px/1.52 Arial,Helvetica,sans-serif;letter-spacing:normal}
+  .assistant-example[data-theme=tim]{--deep:#293e6b;--accent:#384f81;--tint:#f1f4fa;--edge:#d3ddeb;--highlight:#bbd6fa;border-radius:12px}
+  .assistant-example[data-theme=c]{--deep:#23394c;--accent:#72511a;--tint:#f9f6ee;--highlight:#f4c542;border-radius:10px}
+  summary {cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  .intro{padding:clamp(22px,3.5vw,40px);background:var(--deep);color:white}
+  #explore .intro h1{font:bold clamp(27px,3vw,40px)/1.13 Arial,sans-serif;letter-spacing:-.025em;margin:0;text-align:left;color:white;max-width:none}
+  #explore .intro p{font:17px/1.5 Arial,sans-serif;color:#edf2fa;margin:12px 0 0;max-width:75ch}
+    .lab{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+  .choices,.answer{padding:clamp(22px,3vw,40px);min-width:0}
+  .choices{background:var(--tint)}
+  .cap{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  #explore h2,#explore :global(h3){font:700 clamp(24px,2.1vw,32px)/1.15 Arial,sans-serif;letter-spacing:-.025em;color:var(--deep);margin:10px 0 14px;text-align:left}
+  #explore :global(p){color:#41515a;font:16px/1.52 Arial,sans-serif;margin:9px 0 13px;max-width:none}
+  #explore :global(a){color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+  #explore button {background:var(--deep);color:white;padding:11px 16px;border-radius:9px;border:1px solid var(--deep);cursor:pointer;font:bold 15px/1.4 Arial,sans-serif;min-height:44px}
+  #explore button[hidden]{display:none}
+  .presets{display:grid;gap:8px;margin:22px 0}
+  #explore .presets button{display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;color:var(--deep);border-color:var(--edge);text-align:left}
+  #explore .presets button[aria-pressed=true],#explore .presets button:hover{background:var(--deep);color:white;border-color:var(--deep)}
+  #explore :focus-visible{outline:3px solid #cd861d;outline-offset:-3px}
+  label{font-weight:bold;font-size:15px;color:var(--deep)}
+  .searchline{display:flex;gap:7px;margin:6px 0}
+  #agent-query{min-width:0;width:100%;border:1px solid #93a2ad;border-radius:9px;font:16px Arial;color:#223241;padding:12px;background:white}
+  .choices small{font-size:13px;color:#4c5a63;line-height:1.4;display:block}
+  #agent-result :global(article){padding:15px 0;border-top:1px solid var(--edge)}
+  #agent-result :global(article:first-child){border:0;padding-top:0}
+  #agent-result :global(.line){margin:14px 0;border-left:3px solid var(--edge);padding-left:16px}
+  #agent-result :global(.line strong){display:block;color:var(--accent);font-size:14px}
+  #agent-result :global(.line p){margin:4px 0}
+  #agent-result :global(.links){display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 0}
+  .prompt-example{border-top:1px solid var(--edge);padding:20px 26px 10px}
+  #explore .prompt-example p{font-size:17px;color:var(--deep)}
+  .behind li{margin:.6em 0;color:#41515a}
+  #explore #copy-endpoint{font-size:14px;padding:6px 12px;margin-left:5px}
+  .behind{border-top:1px solid var(--edge);padding:0 26px}
+  .behind summary{font-weight:bold;font-size:15px;padding:16px 0;color:var(--deep)}
+  .behind summary::before{content:'+ ';color:var(--accent)}
+  .behind[open] summary::before{content:'− '}
+  .behind div{padding-bottom:12px}
+  .behind code,.behind pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--deep);background:transparent;font:14px/1.5 monospace}
+  @media(max-width:760px){.lab{grid-template-columns:100%}.assistant-example{width:calc(100% - 12px);scroll-margin-top:90px}
+    .choices,.answer,.behind{padding-inline:18px}.answer{scroll-margin-top:90px}
+    .searchline{flex-wrap:wrap}.searchline input{flex:1 1 145px}.behind button{margin:4px 0}}
+</style>
