@@ -71,6 +71,9 @@ function secure(response: Response, request: Request, env: Env): Response {
   const result = new Response(response.body, response);
   result.headers.set('X-Content-Type-Options', 'nosniff');
   const source = new URL(request.url).pathname.match(/^\/(?:text|sources)\/([\w/-]+)\.(?:txt|json)$/);
+  if (result.ok && result.headers.get('Content-Type')?.split(';')[0].toLowerCase() === 'text/plain') {
+    result.headers.set('Content-Type', 'text/plain; charset=utf-8');
+  }
   if (source && source[1] !== 'index' && result.ok) {
     const page = source[1].replace(/\/part-\d+$/, '');
     result.headers.append('Link', '<https://carriegabaree.com/' + (page === 'home' ? '' : page) + '>; rel="canonical"');

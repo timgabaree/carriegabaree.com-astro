@@ -9,6 +9,7 @@ async function verify(path, type) {
   const response = await fetch((local || origin)+path, {redirect:'error',signal:AbortSignal.timeout(20000)});
   assert.equal(response.status,200,path);
   assert(response.headers.get('content-type')?.includes(type),path);
+  if (type === 'text/plain') assert.match(response.headers.get('content-type'), /charset=utf-8/i, path);
   const digest = text => createHash('sha256').update(text).digest('hex');
   assert.equal(digest(await response.text()),digest(read(path)),path);
 }
