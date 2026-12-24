@@ -1,8 +1,14 @@
-# Carrie Gabaree — Astro
+# Carrie Gabaree
 
-Professional portfolio and digital archive featuring publications, oral histories, transcripts, citations, video, and downloadable documents.
+Two interviews feature the same two veterans. A result for “Clark Welch and Ray Albin” can sound right and still send a researcher to the wrong year. Dates, identifiers and direct source links let a visitor verify each claim before citing it.
 
-Live site: [carriegabaree.com](https://carriegabaree.com/).
+The site brings public history services, publications and an oral history archive together. Sixteen service pages lead to the same consultation form. Researchers can reach the recording, transcript and citation guide independently, even if an assistant only finds one record.
+
+[Visit the website](https://carriegabaree.com/) · [Browse all 64 public pages](docs/PAGES.md) · [Read the engineering notes](docs/SITE.md) · [Release checklist](WEBSITE-WORKFLOW/00-START-HERE.md)
+
+## What we verified
+
+On December 23, 2026, we checked every canonical page against the live XML sitemap. All 64 returned the expected HTML and canonical URL. We also checked the plain-text and JSON versions and exercised all 6 read-only assistant tools. The [assistant guide](https://carriegabaree.com/assistant-tools) lets visitors try a question without installing a connector.
 
 ## How it is built
 

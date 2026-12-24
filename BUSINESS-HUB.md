@@ -1,5 +1,7 @@
 # Carrie Gabaree — business-agent service catalog
 
+> December 23, 2026. The public catalog has sixteen service pages. The six website tools are read-only. The guide and catalog do not establish that a separate business profile or third-party agent has been published. [Design notes](docs/SITE.md) · [Page guide](docs/PAGES.md)
+
 The Services index at https://carriegabaree.com/services and its individual service pages are the canonical public catalog. The legal operator is RGE Solutions LLC; the personal professional brand and portfolio remain Carrie Gabaree.
 
 ## Website and consultation flow

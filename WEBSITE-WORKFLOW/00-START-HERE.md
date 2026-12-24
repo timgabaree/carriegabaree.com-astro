@@ -142,3 +142,9 @@ Step 02 reconciles the production sitemap with canonical HTML pages. Give new pa
 After a recorded publication and live verification, step 07 checks the live XML, runs IndexNow and submits the sitemap separately to Google Search Console and Bing Webmaster Tools. It skips repeat acceptances for the same release. Optional process-only inputs are GSC_ACCESS_TOKEN with webmasters scope, GSC_PROPERTY for an HTTPS prefix instead of the default domain property, and BING_WEBMASTER_API_KEY. Never put credentials in files, commit them or send them in chat.
 
 When either API is unavailable or pending, use the existing signed-in Chrome profile. Select the exact domain in Google Search Console and Bing Webmaster Tools. Open Sitemaps and submit or resubmit https://carriegabaree.com/sitemap.xml for pending providers. Record site, version, date, status and any errors in the release notes. Check the last read date and coverage in the weekly review. Distinguish submission, processing and indexing. Do not claim completion while a console is pending.
+
+## Maintaining the page guide
+
+Review [design and operations](../docs/SITE.md) and [the 64-page inventory](../docs/PAGES.md) when changing the site. For each added URL record its visitor purpose, editing location and expected next action. Update the canonical and both sitemaps. Compare the live XML with the release build and inspect the changed HTML in a browser. Refresh dated counts after verification. A documentation-only commit can follow a published revision without changing the running site.
+
+Keep Google-Extended restricted unless the rights decision changes. Check transcript passage links, speaker order, citation metadata and UTF-8 in a fresh browser. Test search records with JavaScript disabled as well as interactive search with it enabled.
