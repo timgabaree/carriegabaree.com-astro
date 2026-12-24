@@ -22,7 +22,7 @@
     "site:pdf-text": "node WEBSITE-WORKFLOW/workflow.mjs pdf-text",
     "check": "astro check && tsc -p worker/tsconfig.json",
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/render-sources.mjs",
     "build:staging": "PUBLIC_SITE_ENV=staging npm run build",
     "build:production": "PUBLIC_SITE_ENV=production npm run build && node scripts/verify-archive-preview.mjs --production && node scripts/verify-articles.mjs --production && node scripts/check-agents.mjs",
     "preview": "wrangler dev --ip 127.0.0.1 --var ENVIRONMENT:local",
@@ -36,6 +36,8 @@
     "svix": "^2.9.1"
   },
   "devDependencies": {
+    "entities": "4.5.0",
+    "ultrahtml": "1.7.0",
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261027.1",
     "lightningcss": "1.33.0",

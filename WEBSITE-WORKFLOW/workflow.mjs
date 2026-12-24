@@ -1,4 +1,5 @@
 // After a verified release, notify IndexNow about public sitemap changes.
+import { submitSitemap } from './submit-sitemap.mjs';
 import { indexNow } from './indexnow.mjs';
 // Shared, dependency-free workflow; site-specific settings live in site.json.
 import fs from 'node:fs';
@@ -219,12 +220,17 @@ export async function runWorkflow(root, step, options = {}) {
       console.log('Confirmed Cloudflare version ' + receipt.version + ' at 100% traffic.');
     } else console.log('No local publication receipt yet: checking live content, not claiming a particular deployed version.');
     await verifyLive(root, config);
+    run(process.execPath, ['scripts/verify-sources.mjs']);
     if (config.uptimeRobot) await checkMonitorLive(config);
     for (const args of config.liveChecks ?? []) {
       if (args[0] === 'npm') npm(...args.slice(1));
       else run(process.execPath, args);
     }
-    if (fs.existsSync(publishedFile)) await indexNow(root, config.domain);
+    if (fs.existsSync(publishedFile)) {
+      await indexNow(root, config.domain);
+      const { version } = JSON.parse(fs.readFileSync(publishedFile,'utf8'));
+      await submitSitemap(root, config.domain, version);
+    }
     console.log('\nLive HTTP/content/asset checks passed. No contact email was sent. Review the changed pages visually too.');
   }
 }

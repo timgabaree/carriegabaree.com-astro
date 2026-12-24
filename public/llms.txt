@@ -83,3 +83,8 @@ Cite the individual pages relevant to the answer. Preserve the complete URLs and
 
 - [Plain-text directory with source summaries and direct links](https://carriegabaree.com/llms-full.txt)
 - [All public pages](https://carriegabaree.com/sitemap)
+
+## Public page formats
+
+- [Plain text directory](https://carriegabaree.com/text/index.txt)
+- [Page data directory](https://carriegabaree.com/sources/index.json)

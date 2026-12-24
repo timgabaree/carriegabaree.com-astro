@@ -70,6 +70,11 @@ async function authorize(request: Request, env: Env): Promise<Response | undefin
 function secure(response: Response, request: Request, env: Env): Response {
   const result = new Response(response.body, response);
   result.headers.set('X-Content-Type-Options', 'nosniff');
+  const source = new URL(request.url).pathname.match(/^\/(?:text|sources)\/([\w/-]+)\.(?:txt|json)$/);
+  if (source && source[1] !== 'index' && result.ok) {
+    const page = source[1].replace(/\/part-\d+$/, '');
+    result.headers.append('Link', '<https://carriegabaree.com/' + (page === 'home' ? '' : page) + '>; rel="canonical"');
+  }
   result.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   result.headers.set('X-Frame-Options', 'SAMEORIGIN');
   result.headers.set('Permissions-Policy', 'camera=(), geolocation=(), microphone=()');

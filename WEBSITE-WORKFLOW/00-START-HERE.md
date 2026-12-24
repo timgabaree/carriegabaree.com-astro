@@ -126,3 +126,19 @@ For every release, open [UptimeRobot](https://dashboard.uptimerobot.com/monitors
 ## IndexNow
 
 Run `npm run site:verify` after each successful production deployment from the release checkout. Verification checks the public key and sitemap before notifying IndexNow. Keep the ignored .website-workflow-local directory between releases. A new checkout submits the full sitemap once. Later runs send added, changed and removed pages. HTTP 202 means key validation is pending. On failure, retry verification without republishing.
+
+## Public sources on every release
+
+Add each public page to the XML sitemap and include new offerings or approved archive entries in the public catalog. Keep private material, drafts, submissions and confirmation pages out. Use a canonical URL and meaningful HTML inside main that works without scripts. Keep crawler and training preferences unchanged unless approved.
+
+Use npm run build and then npm run preview for the generated formats. The editing server alone does not run the final processing step. Step 02 regenerates the plain text and JSON from the same HTML and checks coverage. Review the bottom links, metadata and direct URLs in Chrome before release. Compare new pages with JavaScript disabled. Verify any published transcript against its citation guide and check passage links and speaker changes. Leave unknown details unclaimed.
+
+Step 07 checks both indexes and every generated file against the production build, including passage anchors. Keep the existing uptime checks. After publication compare public web answers in fresh chats with and without the homepage URL. Record crawler errors separately from missing citations. Review regularly for changes in provider controls.
+
+## XML sitemap and search consoles
+
+Step 02 reconciles the production sitemap with canonical HTML pages. Give new pages an explicit index directive and add curated images and accurate lastmod dates to the sitemap source when known. Review additions and removals before publishing. Alternate files point back to HTML and stay out of the XML.
+
+After a recorded publication and live verification, step 07 checks the live XML, runs IndexNow and submits the sitemap separately to Google Search Console and Bing Webmaster Tools. It skips repeat acceptances for the same release. Optional process-only inputs are GSC_ACCESS_TOKEN with webmasters scope, GSC_PROPERTY for an HTTPS prefix instead of the default domain property, and BING_WEBMASTER_API_KEY. Never put credentials in files, commit them or send them in chat.
+
+When either API is unavailable or pending, use the existing signed-in Chrome profile. Select the exact domain in Google Search Console and Bing Webmaster Tools. Open Sitemaps and submit or resubmit https://carriegabaree.com/sitemap.xml for pending providers. Record site, version, date, status and any errors in the release notes. Check the last read date and coverage in the weekly review. Distinguish submission, processing and indexing. Do not claim completion while a console is pending.

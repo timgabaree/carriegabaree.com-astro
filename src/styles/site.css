@@ -1673,3 +1673,23 @@ html {
   }
 
 }
+
+.passage-list { margin-block: 1.25rem; }
+.passage-list summary { cursor: pointer; font-weight: 600; }
+.passage-list ul { columns: 16rem; padding-inline-start: 1.5rem; }
+.passage-list li { break-inside: avoid; padding-block: .25rem; }
+.transcript-content .timestamp { scroll-margin-top: 9rem; }
+.transcript-content .timestamp:target { outline: 2px solid currentColor; }
+
+[data-source-formats] {
+  display: block;
+  text-align: center;
+  font-size: .875rem;
+  line-height: 1.6;
+  padding: 1rem;
+  clear: both;
+  grid-column: 1 / -1;
+  color: #304960;
+  background: #f5f7f8;
+}
+[data-source-formats] a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
