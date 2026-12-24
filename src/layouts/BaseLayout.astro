@@ -10,4 +10,5 @@ const {mainClass='',...meta}=Astro.props;
 const production=import.meta.env.PUBLIC_SITE_ENV==='production';
 ---
 <!doctype html><html lang="en"><head><Seo {...meta} /><link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json" />
+    <link rel="alternate" type="text/plain" title="Public source directory" href="/llms-full.txt" />
     <script is:inline type="module" src="/js/webmcp.js"></script></head><body><a class="skip-link" href="#main-content">Skip to main content</a><Navigation path={meta.path}/><main id="main-content" class={mainClass} tabindex="-1"><slot /></main><Footer /><AnalyticsChoices enableAnalytics={production} /><script is:inline src="/js/main.js" defer></script><script is:inline src="/js/analytics.js" defer></script>{meta.path==='/contact'&&<script is:inline src="/js/contact-form.js" defer></script>}{meta.path==='/thank-you'&&<script is:inline src="/js/contact-conversion.js" defer></script>}{meta.path.startsWith('/portfolio/citations/')&&<script is:inline src="/js/citation.js" defer></script>}</body></html>

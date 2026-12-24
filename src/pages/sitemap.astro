@@ -3,8 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import pages from '../data/pages.json';
 import media from '../data/media.json';
 import {readArchive} from '../../scripts/archive-data.mjs';
+import {GET as catalogResponse} from './agent-catalog.json.js';
+const {records}=await catalogResponse().json();
+const interviews=records.filter((r:{interviewUrl?:string})=>r.interviewUrl);
 const archive:{id:string;title:string}[]=readArchive();
+const origin="https://carriegabaree.com";
+const entries=pages.filter(p=>!p.noindex).map(p=>({name:p.title,url:origin+'/'+p.slug}));
+const directory={'@context':'https://schema.org','@type':'ItemList',name:'Public pages',url:origin+'/sitemap',numberOfItems:entries.length,
+  itemListElement:entries.map(({name,url},i)=>({'@type':'ListItem',position:i+1,name,url}))};
 ---
+<style>
+  .public-url{display:block;font:normal .875rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere;margin:.15rem 0 .8rem;max-width:100%;user-select:all}
+</style>
 <style>
   .page-panel a,
   .page-panel a:visited {
@@ -12,4 +22,11 @@ const archive:{id:string;title:string}[]=readArchive();
     text-decoration: none;
   }
 </style>
-<BaseLayout title="Sitemap & media | Carrie Gabaree" description="Browse Carrie Gabaree’s pages, publications, oral histories, transcripts, citations and media." path="/sitemap" mainClass="site"><article class="page-panel"><h1>Sitemap &amp; media</h1><h2>Pages</h2><ul><li><a href="/assistant-tools">AI assistant tools</a></li>{pages.filter(p=>!p.noindex).map(p=><li><a href={'/'+p.slug}>{p.title}</a></li>)}</ul><h2>Digital archive</h2><p><a href="/search">Search</a></p><ul>{archive.map(r=><li><a href={'/search/'+r.id}>{r.title}</a></li>)}</ul><h2>Images and media</h2><div class="sitemap-gallery">{media.map(m=><figure><a href={m.src}><img src={m.src} alt={m.alt||'Website image'} loading="lazy" width="200" height="150" /></a><figcaption><a href={m.page}>{m.title||m.alt||'View related page'}</a></figcaption></figure>)}</div></article></BaseLayout>
+<BaseLayout title="Sitemap & media | Carrie Gabaree" description="Browse Carrie Gabaree’s pages, publications, oral histories, transcripts, citations and media." path="/sitemap" mainClass="site"><article class="page-panel"><h1>Sitemap &amp; media</h1>
+<script type="application/ld+json" set:html={JSON.stringify(directory).replace(/</g,'\\u003c')} />
+<p><a href="/llms-full.txt">Plain-text source directory</a> with summaries and direct links.</p>{interviews.length>0 && <section id="interview-sources">
+<h2>Interview sources</h2>
+{interviews.map((r:{title:string;identifier:string;interviewUrl:string;transcriptUrl:string;citationUrl:string})=><div>
+<h3>{r.title} ({r.identifier})</h3><ul>
+{[['Interview',r.interviewUrl],['Transcript',r.transcriptUrl],['Citation guide',r.citationUrl]].map(([label,url])=><li>{label}<a href={url} class="public-url">{url}</a></li>)}
+</ul></div>)}</section>}<h2>Pages</h2><ul><li><a href="/assistant-tools">AI assistant tools</a></li>{pages.filter(p=>!p.noindex).map(p=><li><a href={'/'+p.slug}>{p.title}</a><small class="public-url">{origin+'/'+p.slug}</small></li>)}</ul><h2>Digital archive</h2><p><a href="/search">Search</a></p><ul>{archive.map(r=><li><a href={'/search/'+r.id}>{r.title}</a><small class="public-url">{origin+'/search/'+r.id}</small></li>)}</ul><h2>Images and media</h2><div class="sitemap-gallery">{media.map(m=><figure><a href={m.src}><img src={m.src} alt={m.alt||'Website image'} loading="lazy" width="200" height="150" /></a><figcaption><a href={m.page}>{m.title||m.alt||'View related page'}</a></figcaption></figure>)}</div></article></BaseLayout>

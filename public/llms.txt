@@ -80,3 +80,6 @@ Each service is individually scoped; request consultation via [Contact](https://
 - [Public catalog with individual source URLs](https://carriegabaree.com/agent-catalog.json)
 
 Cite the individual pages relevant to the answer. Preserve the complete URLs and distinguish records with similar titles.
+
+- [Plain-text directory with source summaries and direct links](https://carriegabaree.com/llms-full.txt)
+- [All public pages](https://carriegabaree.com/sitemap)

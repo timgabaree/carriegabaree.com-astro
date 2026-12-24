@@ -100,11 +100,7 @@ function enableCopy(button, source, status, label) {
   trigger.hidden = false;
   trigger.onclick = async () => {
     const content = byId(source);
-    let text = content.textContent;
-    if (source === 'sample-question') {
-      const links = [...document.querySelectorAll('.question-sources a')];
-      text += '\n\n' + links.map(a => a.textContent + ' — ' + a.href).join('\n');
-    }
+    const text = content.textContent;
     try {
       await navigator.clipboard.writeText(text);
       document.getElementById(status + '-manual')?.remove();

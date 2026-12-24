@@ -28,16 +28,17 @@ import copy from '../data/agent-examples.json';
       <div>
         <div class="cap">No setup needed</div>
         <h3>Simply ask a question</h3>
-        <p>Copy this question into a new chat. If your assistant can browse the web, it can look up the pages for you. Check the links in its answer.</p>
+        <p>Copy the question below into a chat with web access. Only the question is copied. If your assistant can’t open a page, you can check the sources below.</p>
         <div class="prompt-example">
           <p id="sample-question">{copy.examplePrompt}</p>
           <details class="question-sources">
-            <summary>Source links included with the question</summary>
-            <ul>{copy.sourceLinks.map(([label,url]) => <li><a href={url}>{label}</a></li>)}</ul>
+            <summary>Check the sources yourself</summary>
+            <ul>{copy.sourceLinks.map(([label,url]) => <li><a href={url}>{label}</a><small style="display:block;overflow-wrap:anywhere">{url}</small></li>)}</ul>
           </details>
           <button id="copy-question" type="button" hidden>Copy question</button>
           <span id="question-status" role="status"></span>
         </div>
+        <p><a href="/sitemap">Browse all pages and source links</a></p>
         <p><strong>Then try a follow-up</strong><br/>“{copy.followUp}”</p>
       </div>
       <div>

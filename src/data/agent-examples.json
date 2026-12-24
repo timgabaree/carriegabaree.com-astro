@@ -23,7 +23,7 @@
     ]
   ],
   "theme": "c",
-  "examplePrompt": "Using carriegabaree.com, please find both oral history interviews with Clark Welch and Ray Albin. For each, give the date and archive identifier. Include separate clickable links to the interview, transcript and citation guide for each date. Flag anything you can’t verify.",
+  "examplePrompt": "Find both Clark Welch and Ray Albin interviews in Carrie Gabaree’s oral history archive. Start at https://carriegabaree.com/ and follow the Oral Histories link. Give each date and identifier and link directly to each interview, transcript and citation guide. Flag anything you can’t verify.",
   "followUp": "How can I tell these two interviews apart when I cite them?",
   "benefits": [
     "Look up public records by name, title or subject.",

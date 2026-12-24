@@ -1,4 +1,6 @@
 {
+  "/portfolio/oralhistories": "/oral-histories",
+  "/portfolio/oralhistories/": "/oral-histories",
   "/portfolio/citations/CORHC-0001-nicole-smith.html": "/portfolio/citations/CORHC-0001-nicole-smith-citation",
   "/portfolio/citations/CORHC-0002-clark-welch-ray-albin.html": "/portfolio/citations/CORHC-0002-clark-welch-ray-albin-citation",
   "/portfolio/citations/CORHC-0003-clark-welch-ray-albin.html": "/portfolio/citations/CORHC-0003-clark-welch-ray-albin-citation",
