@@ -92,8 +92,12 @@ for (const url of urls) {
   save(text, [title,url,page.source,'',body,'',...references].join('\n') + '\n');
   save(json, JSON.stringify(data,null,2) + '\n');
   const formats = '<small data-source-formats><a href="' + text + '">Plain text</a> · <a href="' + json + '">Page data (JSON)</a></small>';
-  html = html.replace('</head>', '<link rel="alternate" type="text/plain" href="' + text + '"><link rel="alternate" type="application/json" href="' + json + '"></head>')
-    .replace('</main>', () => formats + '</main>');
+  html = html.replace('</head>', '<link rel="alternate" type="text/plain" href="' + text + '"><link rel="alternate" type="application/json" href="' + json + '"></head>');
+  // Use the shared footer slot, never an article's own footer.
+  const slot = /<span\b[^>]*\bdata-format-slot\b[^>]*><\/span>/;
+  assert(html.search(slot) > html.lastIndexOf('</main>'), file);
+  html = html.replace(slot, () => formats);
+  assert(one(parse(html), 'footer [data-source-formats]'), file);
   assert(html.includes(formats) && html.includes('type="text/plain" href="' + text + '"'), file);
   save(file, html);
   pages.push(page);

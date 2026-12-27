@@ -1681,15 +1681,24 @@ html {
 .transcript-content .timestamp { scroll-margin-top: 9rem; }
 .transcript-content .timestamp:target { outline: 2px solid currentColor; }
 
-[data-source-formats] {
-  display: block;
-  text-align: center;
-  font-size: .875rem;
-  line-height: 1.6;
-  padding: 1rem;
-  clear: both;
-  grid-column: 1 / -1;
-  color: #304960;
-  background: #f5f7f8;
+footer [data-source-formats] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 .5rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: inherit;
 }
-[data-source-formats] a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+footer [data-source-formats] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (pointer: coarse) {
+  footer [data-source-formats] a { min-height: 2.75rem; }
+}

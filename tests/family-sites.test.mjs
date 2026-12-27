@@ -9,5 +9,5 @@ test('family footer lists only the five public HTTPS homepages',()=>{
  assert.match(component,/target="_blank" rel="noopener noreferrer"/);
  assert.match(component,/opens in a new tab/);
  const footer=readFileSync(new URL('../src/components/Footer.astro',import.meta.url),'utf8');
- assert.match(footer,/<FamilySites \/><\/div><\/footer>/);
+ assert.match(footer,/<FamilySites \/>\s*<span hidden data-format-slot><\/span>\s*<\/div><\/footer>/);
 });
