@@ -60,3 +60,7 @@ node --test tests/agent-tools.test.mjs tests/archive-display.test.mjs
 On December 23, 2026, all 64 entries in [the live sitemap](https://carriegabaree.com/sitemap.xml) returned 200 without following redirects. Canonical URLs matched and the HTML matched the local output after trimming surrounding whitespace. This check covers the page response. It cannot establish ranking, inbox delivery or whether an assistant will cite a page.
 
 When a page changes, update [the page guide](PAGES.md), its inbound links, metadata and sitemap together. Verify publication before notifying search engines. Compare sitemap processing with individual URL inspection. Keep historical results dated and record any exceptions separately.
+
+## Dependency security
+
+Astro 7.5.3 includes fixes for [dynamic tag handling](https://github.com/advisories/GHSA-mh32-jxcr-mh9f) and [Node image paths](https://github.com/advisories/GHSA-r3h5-4585-7x3w). Overrides within SVGO keep its CSS selector dependencies on patched versions. Reassess these pins when upgrading SVGO. Verify with `npm ci --ignore-scripts`, `npm audit`, `node --test tests/svg-security.test.mjs` and the production build before release.
