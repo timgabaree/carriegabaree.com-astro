@@ -21,8 +21,52 @@ function checkReferences(value, page, routes) {
   assert(routes.has(target) || target === page, page + ' references noncanonical page ' + value);
 }
 
+// Read printed addresses separately from hrefs. Inline formatting can split a
+// citation URL, while adjacent paragraphs must stay separate.
+const boundaries = new Set('address article aside blockquote br div dd dt figcaption footer h1 h2 h3 h4 h5 h6 header li main nav p pre section table td th tr'.split(' '));
+const omitted = new Set(['script', 'style', 'template', 'noscript', 'head']);
+
+function printedText(node) {
+  if (node.type === 2) return node.value;
+  const name = node.name?.toLowerCase();
+  if (omitted.has(name) || Object.hasOwn(node.attributes ?? {}, 'hidden')) return '';
+  const text = (node.children ?? []).map(printedText).join('');
+  return boundaries.has(name) ? ' ' + text + ' ' : text;
+}
+
+function legacyAddress(raw, page) {
+  let url;
+  try {
+    url = new URL(raw, page);
+  } catch {
+    return false;
+  }
+  if (!/^https?:$/.test(url.protocol) || url.hostname.replace(/^www\./, '') !== page.hostname) return false;
+  return /\.html?\/?$/i.test(url.pathname.replace(/%2e/ig, '.'));
+}
+
+export function legacyLinks(doc, page) {
+  const base = new URL(page);
+  const body = all(doc, 'body')[0] ?? doc;
+  const text = printedText(body).replace(/&(?:period|#46|#x2e);/gi, '.').replace(/&nbsp;/gi, ' ');
+  const hits = [];
+  for (const match of text.matchAll(/(?:^|[\s("'“‘<\[])([^\s<>"'“”‘’(\[]+)/gu)) {
+    let value = match[1].replace(/[.,:;!?)\]}]+$/, '');
+    if (!/\.html?|%2ehtml?/i.test(value)) continue;
+    if (value.toLowerCase().replace(/^www\./, '').startsWith(base.hostname + '/')) value = 'https://' + value;
+    if (/^(?:https?:\/\/|\/|\.{1,2}\/)/i.test(value) && legacyAddress(value, base)) hits.push('printed ' + value);
+  }
+  for (const link of all(body, 'a[href]')) {
+    const href = link.attributes.href;
+    if (legacyAddress(href, base)) hits.push('href ' + href);
+  }
+  return hits;
+}
+
 export function inspectMetadata(html, page, routes) {
   const doc = parse(html);
+  const legacy = legacyLinks(doc, page);
+  assert(!legacy.length, page + ' legacy internal addresses (' + legacy.length + ') ' + legacy.join(', '));
   const listed = routes.has(page);
   const canonical = all(doc, 'link[rel="canonical"]').map(n => n.attributes.href);
   const social = all(doc, 'meta[property="og:url"]').map(n => n.attributes.content);
@@ -88,7 +132,7 @@ export async function verifyMetadata(dir, domain, live = false) {
     }
   }
   for (const url of routes) assert(seen.has(url), 'Missing built page ' + url);
-  console.log('Metadata verified for', routes.size, 'sitemap pages,', blocks, 'JSON-LD blocks and',
+  console.log('Metadata, printed URLs and links verified for', routes.size, 'sitemap pages,', blocks, 'JSON-LD blocks and',
     seen.size - routes.size, 'local excluded pages.', live ? 'Live comparison passed.' : 'Build passed.');
 }
 

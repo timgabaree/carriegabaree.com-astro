@@ -156,3 +156,5 @@ Search engines can find old page addresses in structured data even when the visi
 Fix the source and rebuild before uploading. After publication, site verification checks the live sitemap and every listed page without following redirects. It compares the metadata with the build before IndexNow runs. Investigate any mismatch before submitting the sitemap.
 
 To repeat just this check against a fresh production build without submitting anything, run `node WEBSITE-WORKFLOW/metadata.mjs dist-production carriegabaree.com --live`. Omit `--live` for a local check.
+
+The same checks scan printed page text and link destinations for old internal .html and .htm addresses. A working redirect still leaves readers copying an outdated URL. Update the source citation or link to its canonical address, preserve redirects for earlier references and rebuild. Verify any copy buttons against the displayed text. External records and file downloads such as PDFs keep their original addresses.

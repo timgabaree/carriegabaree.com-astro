@@ -46,3 +46,18 @@ test('reject missing, duplicate and noncanonical sitemap entries', () => {
     assert.throws(() => read(body));
   }
 });
+
+test('scan printed URLs even when the clickable destination is clean', () => {
+  const html = tags + schema(page);
+  for (const url of [page + '.html.', 'http://www.example.com/about.HTM#note', '/about.html?a=1',
+    'example.com/about.html', page + '<wbr>.html', '/about%2Ehtml', '//example.com/about.html']) {
+    assert.throws(() => check(html + '<body><p>See (<a href="/about">' + url + '</a>).</p></body>'), /printed/);
+  }
+  assert.throws(() => check(html + '<body><a href="about.html">About</a></body>'), /href about.html/);
+});
+
+test('ignore external citations, hidden examples, script content and suffixes outside the path', () => {
+  check(tags + schema(page) + '<body><p>https://other.org/about.html /file.pdf /about.html.pdf /contact?q=x.html</p>' +
+    '<script>"/bad.html"</script><p hidden>/old.html</p><!-- /old.html -->' +
+    '<a href="https://other.org/about.html">External</a><p>/about</p><p>.html</p></body>');
+});
