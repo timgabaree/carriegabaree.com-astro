@@ -100,7 +100,7 @@ Setup requires the private archive editor's reviewed-text migration (`0003_revie
 
 - Repository: `timgabaree/carriegabaree.com-astro`; release branch: `main`.
 - Production Worker: `carriegabaree-com-astro-production`; account: `YOUR_CLOUDFLARE_ACCOUNT_ID`.
-- These WebStorm configurations select Node **24.22.1** from your existing nvm installation. On another computer, install the version in `.nvmrc` and adjust the interpreter if needed.
+- These WebStorm configurations select Node **24.24.0** from your existing nvm installation. On another computer, install the version in `.nvmrc` and adjust the interpreter if needed.
 - For a fresh checkout or changed dependencies, run `nvm use` then `npm ci` in this project's Terminal. Stop if installation fails. Existing dependencies are not automatically reinstalled on every preview.
 - Run **08** only if Cloudflare says you need to sign in. Credentials remain in the existing Cloudflare login storage; never enter API keys in these scripts or Git.
 - Upload and publish use version-only commands. They do **not** deploy routes, edit DNS or touch GoDaddy. They affect only this website. Changes to bindings, migrations, domains, routes or secrets need a separate reviewed procedure.
