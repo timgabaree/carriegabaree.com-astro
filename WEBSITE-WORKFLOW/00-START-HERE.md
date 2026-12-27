@@ -148,3 +148,11 @@ When either API is unavailable or pending, use the existing signed-in Chrome pro
 Review [design and operations](../docs/SITE.md) and [the 64-page inventory](../docs/PAGES.md) when changing the site. For each added URL record its visitor purpose, editing location and expected next action. Update the canonical and both sitemaps. Compare the live XML with the release build and inspect the changed HTML in a browser. Refresh dated counts after verification. A documentation-only commit can follow a published revision without changing the running site.
 
 Keep Google-Extended restricted unless the rights decision changes. Check transcript passage links, speaker order, citation metadata and UTF-8 in a fresh browser. Test search records with JavaScript disabled as well as interactive search with it enabled.
+
+## Canonical metadata checks
+
+Search engines can find old page addresses in structured data even when the visible links are correct. The release check and upload now checks every generated HTML file against the XML sitemap. Each listed page needs one matching canonical link, one matching Open Graph URL and valid JSON-LD. Unlisted HTML pages must declare noindex. Nested references to old internal HTML addresses fail the check. External citations, media, fragments and contact parameters are allowed.
+
+Fix the source and rebuild before uploading. After publication, site verification checks the live sitemap and every listed page without following redirects. It compares the metadata with the build before IndexNow runs. Investigate any mismatch before submitting the sitemap.
+
+To repeat just this check against a fresh production build without submitting anything, run `node WEBSITE-WORKFLOW/metadata.mjs dist-production carriegabaree.com --live`. Omit `--live` for a local check.
