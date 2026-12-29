@@ -3,7 +3,7 @@ import {GET as catalogResponse} from './agent-catalog.json.js';
 // Both formats use the same public catalog. Do not include transcript bodies or private data.
 export async function GET(){
   const {origin,items,engagements,records}=await catalogResponse().json();
-  const lines=['# Carrie Gabaree — Museum curator and public historian. Check the original sources and usage rights before quoting.',origin+'/', 'All pages — '+origin+'/sitemap','Contact — '+origin+'/contact'];
+  const lines=['# Carrie Gabaree — Public historian and museum curator. Check the original sources and usage rights before quoting.',origin+'/', 'All pages — '+origin+'/sitemap','Contact — '+origin+'/contact'];
   for(const item of items){
     lines.push('', '## '+item.name, item.url, item.summary);
     if(item.example)lines.push(item.example);

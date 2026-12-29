@@ -163,8 +163,8 @@
   },
   {
     "slug": "",
-    "title": "Carrie Gabaree | Museum Curator and Public Historian",
-    "description": "Carrie Gabaree is a museum curator and public historian offering consultation-based oral histories, historical research, preservation, museum interpretation and digital heritage services.",
+    "title": "Carrie Gabaree | Public Historian and Museum Curator",
+    "description": "Carrie Gabaree is a public historian and museum curator offering consultation-based oral histories, historical research, preservation, museum interpretation and digital heritage services.",
     "mainClass": "site",
     "ogType": "profile",
     "noindex": false,
@@ -177,7 +177,7 @@
             "@id": "https://carriegabaree.com/#website",
             "url": "https://carriegabaree.com/",
             "name": "Carrie Gabaree",
-            "description": "The professional website of museum curator and public historian Carrie Gabaree.",
+            "description": "The professional website of public historian and museum curator Carrie Gabaree.",
             "inLanguage": "en-US"
           },
           {
@@ -188,15 +188,15 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian",
+            "caption": "Carrie Gabaree, public historian and museum curator",
             "representativeOfPage": true
           },
           {
             "@type": "ProfilePage",
             "@id": "https://carriegabaree.com/#webpage",
             "url": "https://carriegabaree.com/",
-            "name": "Carrie Gabaree | Museum Curator and Public Historian",
-            "description": "Carrie Gabaree is a museum curator and public historian specializing in cultural heritage, collections, exhibitions, interpretation, and public engagement.",
+            "name": "Carrie Gabaree | Public Historian and Museum Curator",
+            "description": "Carrie Gabaree is a public historian and museum curator specializing in cultural heritage, collections, exhibitions, interpretation, and public engagement.",
             "isPartOf": {
               "@id": "https://carriegabaree.com/#website"
             },
@@ -216,8 +216,8 @@
             "familyName": "Gabaree",
             "url": "https://carriegabaree.com/",
             "email": "mailto:carrie@carriegabaree.com",
-            "jobTitle": "Museum Curator and Public Historian",
-            "description": "Museum curator and public historian focused on cultural heritage, collections, exhibitions, interpretation, education, and public engagement.",
+            "jobTitle": "Public Historian and Museum Curator",
+            "description": "Public historian and museum curator focused on cultural heritage, collections, exhibitions, interpretation, education, and public engagement.",
             "image": {
               "@id": "https://carriegabaree.com/#primaryimage",
               "url": "https://carriegabaree.com/media/carriegabaree-og-1200x1200.png"
@@ -270,7 +270,7 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian",
+            "caption": "Carrie Gabaree, public historian and museum curator",
             "representativeOfPage": true
           },
           {
@@ -303,7 +303,7 @@
             "givenName": "Carrie",
             "familyName": "Gabaree",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -518,7 +518,7 @@
   {
     "slug": "oral-histories",
     "title": "Oral Histories | Carrie Gabaree",
-    "description": "Oral-history research, interviews, documentation, preservation, and interpretation by museum curator and public historian Carrie Gabaree.",
+    "description": "Oral-history research, interviews, documentation, preservation, and interpretation by public historian and museum curator Carrie Gabaree.",
     "mainClass": "site",
     "ogType": "website",
     "noindex": false,
@@ -534,7 +534,7 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian",
+            "caption": "Carrie Gabaree, public historian and museum curator",
             "representativeOfPage": true
           },
           {
@@ -542,7 +542,7 @@
             "@id": "https://carriegabaree.com/oral-histories#webpage",
             "url": "https://carriegabaree.com/oral-histories",
             "name": "Oral Histories | Carrie Gabaree",
-            "description": "Oral-history research, interviews, documentation, preservation, and interpretation by museum curator and public historian Carrie Gabaree.",
+            "description": "Oral-history research, interviews, documentation, preservation, and interpretation by public historian and museum curator Carrie Gabaree.",
             "isPartOf": {
               "@id": "https://carriegabaree.com/#website"
             },
@@ -567,7 +567,7 @@
             "givenName": "Carrie",
             "familyName": "Gabaree",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -1696,7 +1696,7 @@
             "@id": "https://carriegabaree.com/#website",
             "url": "https://carriegabaree.com/",
             "name": "Carrie Gabaree",
-            "description": "The professional website of museum curator and public historian Carrie Gabaree.",
+            "description": "The professional website of public historian and museum curator Carrie Gabaree.",
             "inLanguage": "en-US",
             "publisher": {
               "@id": "https://carriegabaree.com/#person"
@@ -1711,8 +1711,8 @@
               "@id": "https://carriegabaree.com/#primaryimage"
             },
             "jobTitle": [
-              "Museum Curator",
-              "Public Historian"
+              "Public Historian",
+              "Museum Curator"
             ],
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
@@ -1733,7 +1733,7 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian"
+            "caption": "Carrie Gabaree, public historian and museum curator"
           },
           {
             "@type": "ContactPage",
@@ -1797,7 +1797,7 @@
             "@id": "https://carriegabaree.com/#website",
             "url": "https://carriegabaree.com/",
             "name": "Carrie Gabaree",
-            "description": "The professional website of museum curator and public historian Carrie Gabaree.",
+            "description": "The professional website of public historian and museum curator Carrie Gabaree.",
             "inLanguage": "en-US"
           },
           {
@@ -1820,7 +1820,7 @@
             "@id": "https://carriegabaree.com/#person",
             "name": "Carrie Gabaree",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -1874,7 +1874,7 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian",
+            "caption": "Carrie Gabaree, public historian and museum curator",
             "representativeOfPage": true
           },
           {
@@ -1927,7 +1927,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -1986,7 +1986,7 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian",
+            "caption": "Carrie Gabaree, public historian and museum curator",
             "representativeOfPage": true
           },
           {
@@ -2039,7 +2039,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -2098,7 +2098,7 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian",
+            "caption": "Carrie Gabaree, public historian and museum curator",
             "representativeOfPage": true
           },
           {
@@ -2151,7 +2151,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -2210,7 +2210,7 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian",
+            "caption": "Carrie Gabaree, public historian and museum curator",
             "representativeOfPage": true
           },
           {
@@ -2263,7 +2263,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Gutierrez",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -2322,7 +2322,7 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian",
+            "caption": "Carrie Gabaree, public historian and museum curator",
             "representativeOfPage": true
           },
           {
@@ -2375,7 +2375,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Gutierrez",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -2434,7 +2434,7 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian",
+            "caption": "Carrie Gabaree, public historian and museum curator",
             "representativeOfPage": true
           },
           {
@@ -2526,7 +2526,7 @@
             "givenName": "Carrie",
             "familyName": "Gabaree",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -2579,7 +2579,7 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian",
+            "caption": "Carrie Gabaree, public historian and museum curator",
             "representativeOfPage": true
           },
           {
@@ -2671,7 +2671,7 @@
             "givenName": "Carrie",
             "familyName": "Gabaree",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -2724,7 +2724,7 @@
             "width": 1200,
             "height": 1200,
             "encodingFormat": "image/png",
-            "caption": "Carrie Gabaree, museum curator and public historian",
+            "caption": "Carrie Gabaree, public historian and museum curator",
             "representativeOfPage": true
           },
           {
@@ -2800,7 +2800,7 @@
             "givenName": "Carrie",
             "familyName": "Gabaree",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -2881,7 +2881,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3000,7 +3000,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3081,7 +3081,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3165,7 +3165,7 @@
             "givenName": "Carrie",
             "familyName": "Gabaree",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3246,7 +3246,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3330,7 +3330,7 @@
             "givenName": "Carrie",
             "familyName": "Gabaree",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3411,7 +3411,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Gutierrez",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3495,7 +3495,7 @@
             "givenName": "Carrie",
             "familyName": "Gabaree",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3576,7 +3576,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Gutierrez",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3660,7 +3660,7 @@
             "givenName": "Carrie",
             "familyName": "Gabaree",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3730,7 +3730,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3816,7 +3816,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3902,7 +3902,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -3972,7 +3972,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -4058,7 +4058,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]
@@ -4144,7 +4144,7 @@
             "familyName": "Gabaree",
             "alternateName": "Carrie Tarasuk",
             "url": "https://carriegabaree.com/",
-            "jobTitle": "Museum Curator and Public Historian",
+            "jobTitle": "Public Historian and Museum Curator",
             "sameAs": [
               "https://www.linkedin.com/in/carriegabaree"
             ]

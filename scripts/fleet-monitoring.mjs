@@ -21,7 +21,7 @@ export async function api(path, method = 'GET', body) {
 const domains = [
   ['timgabaree.com', 804450928, 'Tim Gabaree | CIO &amp; Technology Executive'],
   ['rgesol.com', 804464221, 'RGE Solutions | Really Good Engineering Solutions'],
-  ['carriegabaree.com', 804464246, 'Carrie Gabaree | Museum Curator and Public Historian'],
+  ['carriegabaree.com', 804464246, 'Carrie Gabaree | Public Historian and Museum Curator'],
   ['finngabaree.com', 804464232, 'Finn Gabaree | Creativity | Technology | Learning | Adventure'],
   ['clintgabaree.com', 804464241, 'Clint Gabaree | Technology | Chess | Soccer | Creativity'],
 ];
